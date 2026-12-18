@@ -1,0 +1,29 @@
+{
+  "finalGifts": {
+    "mama": {
+      "image": "./media/final/mama.jpeg",
+      "downloadFilename": "Weihnachtsgeschenk_Mama.jpg",
+      "title": "Frohe Weihnachten, Mama! 🎄"
+    },
+    "papa": {
+      "image": "./media/final/papa.jpeg",
+      "downloadFilename": "Weihnachtsgeschenk_Papa.jpg",
+      "title": "Frohe Weihnachten, Papa! 🎄"
+    }
+  },
+  "memories": [
+    { "type": "image", "src": "./media/memories/01_IMG-20251228-WA0005.jpg" },
+    { "type": "image", "src": "./media/memories/02_IMG-20260215-WA0002.jpg" },
+    { "type": "image", "src": "./media/memories/03_IMG-20260219-WA0005.jpg" },
+    { "type": "image", "src": "./media/memories/04_IMG-20260403-WA0012.jpg" },
+    { "type": "video", "src": "./media/memories/05_VID-20260424-WA0021.mp4" },
+    { "type": "image", "src": "./media/memories/06_IMG-20260808-WA0014.jpg" },
+    { "type": "image", "src": "./media/memories/07_IMG-20260809-WA0075.jpg" },
+    { "type": "image", "src": "./media/memories/08_IMG-20260811-WA0012.jpg" },
+    { "type": "image", "src": "./media/memories/09_20260816_161256.jpg" },
+    { "type": "image", "src": "./media/memories/10_IMG-20260818-WA0001.jpg" },
+    { "type": "video", "src": "./media/memories/11_VID-20260819-WA0008.mp4" },
+    { "type": "video", "src": "./media/memories/12_VID-20260903-WA0022.mp4" },
+    { "type": "image", "src": "./media/memories/13_IMG-20261025-WA0001.jpg" }
+  ]
+}
