@@ -101,9 +101,12 @@ Die Figuren aus `character_reference.jpeg` sind als eigene Low-Poly-Figuren umge
 * **Eltern:** bärtiger Papa mit runder Brille und senffarbener Pommelmütze, blonde Mama mit goldener Mütze
 * **Kinder & Jugendliche:** junger Mann in grüner Mütze, blondes Mädchen in Gold, dunkelhaariges Mädchen in Bernstein,
   vier Jungen in blauen, grünen, orangefarbenen und grauen Hoodies sowie das Baby in Pink
-* **Hund:** schwarzer Hund mit verzweigtem Rentiergeweih und roter Nase; er liegt direkt vor dem Schlitten
+* **Hund:** schwarzer Hund mit verzweigtem Rentiergeweih und roter Nase
 
-Die Gruppe steht am rechten Dorfrand, drei Figuren stehen auf der Bogenbrücke, die übrigen am vorderen Rand.
+Alle 13 Figuren und der Hund stehen in drei Reihen auf der verbreiterten Bogenbrücke: die Kinder mit dem Baby
+vorn, die Eltern in der Mitte, die Großeltern hinten und der Hund am Ende der Gruppe. Die Figuren haben
+zusätzliche Details wie gestrickte Mützen, Haarlocken, Schals mit Fransen, runde Brillen, Bärte, Hoodie-Kapuzen
+mit Kordeln, Taschen und Ärmelbündchen erhalten.
 
 ## Technik
 
@@ -113,7 +116,7 @@ Die Gruppe steht am rechten Dorfrand, drei Figuren stehen auf der Bogenbrücke, 
   mit Glanzlichtern sowie weihnachtlich geschmückte Tannen
 * Weiche Winterbeleuchtung mit warmen Lichtpools auf Schnee und Eis, funkelndem Schneefall und Bokeh-Lichtern im Hintergrund
 * 13 handgebaute Low-Poly-Figuren aus der Charakter-Referenz (Großeltern, Eltern, Kinder, Baby) sowie ein schwarzer
-  Hund mit Rentiergeweih und roter Nase direkt vor dem Schlitten; auf der Brücke und am rechten Dorfrand gruppiert
+  Hund mit Rentiergeweih und roter Nase; die ganze Familie steht gemeinsam auf der verbreiterten Bogenbrücke
 * Keine Hintergrundmusik oder Soundeffekte; Videos spielen mit ihrem Originalton. Über „Ton aus / Ton an“
   lässt sich der Ton pro Video umschalten. Blockiert ein mobiler Browser das automatische Abspielen mit Ton,
   läuft das Video stumm weiter und ein hervorgehobenes „Ton an“ schaltet den Ton per Fingertipp dazu.

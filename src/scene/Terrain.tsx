@@ -27,7 +27,7 @@ function Cobbles() {
       [[1.05, 0.52], [1.85, 0.92], [2.25, 1.45]],
       [[0.98, -0.78], [1.55, -1.45], [1.95, -1.9]],
       [[-0.95, 0.6], [-1.6, 1.05], [-2.1, 1.5]],
-      [[-0.66, -0.9], [-0.9, -1.3], [-0.92, -1.53]],
+      [[-0.6, -0.9], [-0.54, -1.25], [-0.5, -1.53]],
       [[1.12, 0.02], [2.05, -0.26], [2.8, -0.38]],
     ]
     const out: { p: THREE.Vector3; s: number; sy: number; r: number; c: THREE.Color }[] = []
@@ -102,7 +102,7 @@ function Pond() {
     const out: { x: number; z: number; s: number; y: number; sx: number; sz: number }[] = []
     for (let i = 0; i < 36; i++) {
       const a = (i / 36) * Math.PI * 2
-      if (Math.abs(Math.sin(a)) < 0.23) continue // the bridge meets the banks here
+      if (Math.abs(Math.sin(a)) < 0.86) continue // the wider bridge meets the banks here
       const n = 1 + (rnd() - 0.5) * 0.055
       const x = POND.x + Math.cos(a) * (POND.rx + 0.01) * n
       const z = POND.z + Math.sin(a) * (POND.rz + 0.01) * n
@@ -158,9 +158,12 @@ function Pond() {
   )
 }
 
-const SPAN = 1.28
-const RISE = 0.4
+const SPAN = 1.74
+const RISE = 0.43
 const DECK = 0.18
+const BRIDGE_DEPTH = 1.36
+const HALF_DEPTH = BRIDGE_DEPTH / 2
+const PARAPET_Z = HALF_DEPTH - 0.045
 const bridgeY = (x: number) => DECK + RISE * Math.max(0, 1 - (x / SPAN) ** 2)
 const bridgeSlope = (x: number) => (-2 * RISE * x) / (SPAN * SPAN)
 
@@ -171,14 +174,15 @@ export const bridgeDeckHeight = (x: number) => GY + bridgeY(x - POND.x) + 0.083
 function Bridge() {
   const { body, ring } = useMemo(() => {
     const shape = new THREE.Shape()
-    shape.moveTo(-1.35, -0.04)
-    shape.lineTo(-1.35, DECK)
+    const endX = SPAN + 0.07
+    shape.moveTo(-endX, -0.04)
+    shape.lineTo(-endX, DECK)
     for (let i = 0; i <= 28; i++) {
       const x = -SPAN + (i / 28) * SPAN * 2
       shape.lineTo(x, bridgeY(x))
     }
-    shape.lineTo(1.35, DECK)
-    shape.lineTo(1.35, -0.04)
+    shape.lineTo(endX, DECK)
+    shape.lineTo(endX, -0.04)
     shape.closePath()
     const hole = new THREE.Path()
     hole.moveTo(-0.88, -0.02)
@@ -188,8 +192,8 @@ function Bridge() {
     hole.lineTo(0.88, -0.02)
     hole.closePath()
     shape.holes.push(hole)
-    const g = new THREE.ExtrudeGeometry(shape, { depth: 0.82, bevelEnabled: false, curveSegments: 12 })
-    g.translate(0, 0, -0.41)
+    const g = new THREE.ExtrudeGeometry(shape, { depth: BRIDGE_DEPTH, bevelEnabled: false, curveSegments: 12 })
+    g.translate(0, 0, -HALF_DEPTH)
     g.computeVertexNormals()
 
     const pts: THREE.Vector3[] = []
@@ -204,9 +208,9 @@ function Bridge() {
 
   const rows = useMemo(() => {
     const out: { x: number; y: number; ang: number; len: number }[] = []
-    for (let i = 0; i < 14; i++) {
-      const x = -1.245 + ((i + 0.5) / 14) * 2.49
-      out.push({ x, y: bridgeY(x), ang: Math.atan(bridgeSlope(x)), len: 2.49 / 14 + 0.012 })
+    for (let i = 0; i < 16; i++) {
+      const x = -1.6 + ((i + 0.5) / 16) * 3.2
+      out.push({ x, y: bridgeY(x), ang: Math.atan(bridgeSlope(x)), len: 3.2 / 16 + 0.012 })
     }
     return out
   }, [])
@@ -216,10 +220,10 @@ function Bridge() {
       {/* cut-stone arch body */}
       <mesh geometry={body} material={M.stone} castShadow receiveShadow />
       {/* raised arch ring stones on both faces */}
-      {[-0.423, 0.423].map((z) => (
+      {[-HALF_DEPTH - 0.013, HALF_DEPTH + 0.013].map((z) => (
         <mesh key={z} geometry={ring} position={[0, 0, z]} material={M.stoneLight} castShadow />
       ))}
-      {[-0.428, 0.428].map((z) => (
+      {[-HALF_DEPTH - 0.018, HALF_DEPTH + 0.018].map((z) => (
         <mesh key={`key${z}`} position={[0, 0.443, z]} material={M.stoneWarm} castShadow>
           <boxGeometry args={[0.135, 0.175, 0.075]} />
         </mesh>
@@ -227,9 +231,9 @@ function Bridge() {
       {/* individual cobbles laid over the cut-stone hump */}
       {rows.map((r, i) => (
         <group key={i} position={[r.x, r.y + 0.055, 0]} rotation={[0, 0, r.ang]}>
-          {[-0.19, 0, 0.19].map((z, j) => (
+          {[-0.45, -0.3, -0.15, 0, 0.15, 0.3, 0.45].map((z, j) => (
             <mesh key={j} position={[0, 0, z]} material={(i + j) % 3 === 0 ? M.stoneLight : (i + j) % 3 === 1 ? M.stone : M.stoneWarm} castShadow receiveShadow>
-              <boxGeometry args={[r.len * 0.9, 0.056, 0.17]} />
+              <boxGeometry args={[r.len * 0.9, 0.056, 0.14]} />
             </mesh>
           ))}
         </group>
@@ -237,7 +241,7 @@ function Bridge() {
       {/* low curved parapet walls, capped with thick snowy rolls */}
       {rows.map((r, i) => (
         <group key={`p${i}`} position={[r.x, r.y + 0.13, 0]} rotation={[0, 0, r.ang]}>
-          {[-0.38, 0.38].map((z) => (
+          {[-PARAPET_Z, PARAPET_Z].map((z) => (
             <group key={z} position={[0, 0, z]}>
               <mesh material={i % 2 ? M.stoneLight : M.stone} castShadow receiveShadow>
                 <boxGeometry args={[r.len + 0.004, 0.2, 0.1]} />
@@ -251,8 +255,8 @@ function Bridge() {
         </group>
       ))}
       {/* end piers with snow bonnets */}
-      {[-1.295, 1.295].map((x) =>
-        [-0.38, 0.38].map((z) => (
+      {[-1.7, 1.7].map((x) =>
+        [-PARAPET_Z, PARAPET_Z].map((z) => (
           <group key={`${x}${z}`} position={[x, 0.195, z]}>
             <mesh material={M.stone} castShadow receiveShadow>
               <boxGeometry args={[0.19, 0.4, 0.19]} />
@@ -265,13 +269,13 @@ function Bridge() {
         )),
       )}
       {/* low abutments that sink into the snowy banks */}
-      {[-1.43, 1.43].map((x) => (
+      {[-1.88, 1.88].map((x) => (
         <group key={x}>
           <mesh position={[x, 0.05, 0]} material={M.stoneDark} castShadow receiveShadow>
-            <boxGeometry args={[0.28, 0.24, 0.98]} />
+            <boxGeometry args={[0.3, 0.25, BRIDGE_DEPTH + 0.28]} />
           </mesh>
-          <SnowMound position={[x + (x > 0 ? 0.15 : -0.15), 0.13, 0.3]} scale={[0.31, 0.075, 0.3]} seed={x > 0 ? 2 : 5} />
-          <SnowMound position={[x + (x > 0 ? 0.12 : -0.12), 0.12, -0.33]} scale={[0.28, 0.07, 0.25]} seed={x > 0 ? 9 : 11} />
+          <SnowMound position={[x + (x > 0 ? 0.15 : -0.15), 0.13, 0.52]} scale={[0.33, 0.075, 0.3]} seed={x > 0 ? 2 : 5} />
+          <SnowMound position={[x + (x > 0 ? 0.12 : -0.12), 0.12, -0.52]} scale={[0.3, 0.07, 0.28]} seed={x > 0 ? 9 : 11} />
         </group>
       ))}
     </group>
