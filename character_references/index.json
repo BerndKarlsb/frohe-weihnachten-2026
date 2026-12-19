@@ -1,0 +1,198 @@
+[
+  {
+    "key": "graybeard",
+    "id": "grandfather-slate-beard",
+    "crop": [
+      292,
+      158,
+      614,
+      764
+    ],
+    "size": [
+      322,
+      606
+    ]
+  },
+  {
+    "key": "father",
+    "id": "father-mustard-beanie",
+    "crop": [
+      660,
+      108,
+      984,
+      764
+    ],
+    "size": [
+      324,
+      656
+    ]
+  },
+  {
+    "key": "grandma",
+    "id": "grandmother-cream-scarf",
+    "crop": [
+      1034,
+      246,
+      1338,
+      764
+    ],
+    "size": [
+      304,
+      518
+    ]
+  },
+  {
+    "key": "bluescarf",
+    "id": "grandfather-blue-scarf",
+    "crop": [
+      1386,
+      154,
+      1706,
+      764
+    ],
+    "size": [
+      320,
+      610
+    ]
+  },
+  {
+    "key": "mother",
+    "id": "blonde-mother",
+    "crop": [
+      1762,
+      172,
+      2060,
+      766
+    ],
+    "size": [
+      298,
+      594
+    ]
+  },
+  {
+    "key": "greenbeanie",
+    "id": "green-beanie-young-man",
+    "crop": [
+      2120,
+      94,
+      2398,
+      770
+    ],
+    "size": [
+      278,
+      676
+    ]
+  },
+  {
+    "key": "blondegirl",
+    "id": "blonde-girl-gold-coat",
+    "crop": [
+      50,
+      814,
+      370,
+      1450
+    ],
+    "size": [
+      320,
+      636
+    ]
+  },
+  {
+    "key": "darkgirl",
+    "id": "dark-haired-girl-amber-coat",
+    "crop": [
+      390,
+      812,
+      712,
+      1450
+    ],
+    "size": [
+      322,
+      638
+    ]
+  },
+  {
+    "key": "blueboy",
+    "id": "blue-hoodie-boy",
+    "crop": [
+      734,
+      898,
+      1024,
+      1452
+    ],
+    "size": [
+      290,
+      554
+    ]
+  },
+  {
+    "key": "greenboy",
+    "id": "green-hoodie-boy",
+    "crop": [
+      1048,
+      934,
+      1322,
+      1452
+    ],
+    "size": [
+      274,
+      518
+    ]
+  },
+  {
+    "key": "orangeboy",
+    "id": "orange-hoodie-boy",
+    "crop": [
+      1348,
+      962,
+      1612,
+      1452
+    ],
+    "size": [
+      264,
+      490
+    ]
+  },
+  {
+    "key": "grayboy",
+    "id": "gray-hoodie-boy",
+    "crop": [
+      1640,
+      1006,
+      1886,
+      1452
+    ],
+    "size": [
+      246,
+      446
+    ]
+  },
+  {
+    "key": "baby",
+    "id": "pink-baby",
+    "crop": [
+      1912,
+      1072,
+      2128,
+      1456
+    ],
+    "size": [
+      216,
+      384
+    ]
+  },
+  {
+    "key": "dog",
+    "id": "antler-dog",
+    "crop": [
+      2132,
+      960,
+      2676,
+      1478
+    ],
+    "size": [
+      544,
+      518
+    ]
+  }
+]
