@@ -448,6 +448,10 @@ export function AntlerDog({
         <mesh key={s} position={[s * 0.108, 0.265, 0.39]} rotation={[0, 0, s * 0.38]} geometry={SOFT} scale={[0.055, 0.068, 0.075]} material={fur} />
       ))}
 
+      {/* the antler headband visible across the crown in the reference */}
+      <mesh position={[0, 0.397, 0.303]} rotation={[Math.PI / 2, 0, 0]} material={mat('#704b30', 0.82)} castShadow>
+        <torusGeometry args={[0.129, 0.014, 5, 12]} />
+      </mesh>
       <Antler side={-1} />
       <Antler side={1} />
 
