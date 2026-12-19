@@ -7,6 +7,7 @@ import { GiftBox } from './GiftBox'
 import { Terrain } from './Terrain'
 import { Bakery, ClockTower, Gazebo } from './Buildings'
 import { Bench, ChristmasTree, Fence, Lamp, Pine, Sleigh } from './Props'
+import { VillageCharacters } from './Characters'
 import { M, glowTex, poolTex } from './materials'
 import { SPOTS, faceCenter, snowHeight } from './world'
 
@@ -147,6 +148,7 @@ export function Diorama({ boxCount }: { boxCount: number }) {
       <Bakery position={at(2.7, 1.5)} rotation={faceCenter(2.7, 1.5)} />
       <Gazebo position={[-2.5, snowHeight(-2.5, 1.7) - 0.02, 1.7]} rotation={faceCenter(-2.5, 1.7)} />
       <Sleigh position={at(-0.64, 4.06)} rotation={-1.73} scale={1.25} />
+      <VillageCharacters />
 
       <Pine position={at(-3.4, 2.7)} scale={0.95} seed={1} />
       <Pine position={at(-2.9, 3.25)} scale={0.7} seed={9} />

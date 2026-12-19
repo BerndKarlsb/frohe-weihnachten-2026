@@ -164,6 +164,9 @@ const DECK = 0.18
 const bridgeY = (x: number) => DECK + RISE * Math.max(0, 1 - (x / SPAN) ** 2)
 const bridgeSlope = (x: number) => (-2 * RISE * x) / (SPAN * SPAN)
 
+/** World height of the cobbled bridge deck at a given x, for props and characters standing on it. */
+export const bridgeDeckHeight = (x: number) => GY + bridgeY(x - POND.x) + 0.083
+
 /** A true hump-backed masonry bridge: cut stone arch, ring stones, cobbled deck, parapets and snow. */
 function Bridge() {
   const { body, ring } = useMemo(() => {
