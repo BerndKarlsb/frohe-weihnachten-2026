@@ -7,11 +7,11 @@ type V3 = [number, number, number]
 
 const matCache = new Map<string, THREE.MeshStandardMaterial>()
 
-function mat(color: string, roughness = 0.84, metalness = 0) {
-  const key = `${color}|${roughness}|${metalness}`
+function mat(color: string, roughness = 0.84, metalness = 0, doubleSided = false) {
+  const key = `${color}|${roughness}|${metalness}|${doubleSided}`
   let m = matCache.get(key)
   if (!m) {
-    m = new THREE.MeshStandardMaterial({ color, roughness, metalness, flatShading: true })
+    m = new THREE.MeshStandardMaterial({ color, roughness, metalness, flatShading: true, side: doubleSided ? THREE.DoubleSide : THREE.FrontSide })
     matCache.set(key, m)
   }
   return m
@@ -25,33 +25,126 @@ const FACE = new THREE.IcosahedronGeometry(1, 1)
 const SOFT = new THREE.IcosahedronGeometry(1, 1)
 const HAT_DOME = new THREE.SphereGeometry(1, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2)
 
+// The reference figurines are noticeably tall and slender. Every prop keeps the
+// model's vertical proportions while the complete figure is narrowed by this ratio.
+const FIGURE_WIDTH = 0.82
+
 // A softly tapered, faceted matryoshka silhouette.
+const BODY_PROFILE: [number, number][] = [
+  [0.004, 0],
+  [0.078, 0.012],
+  [0.132, 0.052],
+  [0.164, 0.125],
+  [0.176, 0.22],
+  [0.172, 0.31],
+  [0.159, 0.39],
+  [0.138, 0.455],
+  [0.108, 0.505],
+  [0.072, 0.537],
+  [0.004, 0.548],
+]
+const BODY_SEGMENTS = 14
+const bodyRadius = (y: number) => {
+  for (let i = 1; i < BODY_PROFILE.length; i++) {
+    const [r1, y1] = BODY_PROFILE[i]
+    const [r0, y0] = BODY_PROFILE[i - 1]
+    if (y <= y1) return r0 + ((r1 - r0) * (y - y0)) / (y1 - y0)
+  }
+  return BODY_PROFILE[BODY_PROFILE.length - 1][0]
+}
 const BODY_GEO = new THREE.LatheGeometry(
-  [
-    [0.004, 0],
-    [0.078, 0.012],
-    [0.132, 0.052],
-    [0.164, 0.125],
-    [0.176, 0.22],
-    [0.172, 0.31],
-    [0.159, 0.39],
-    [0.138, 0.455],
-    [0.108, 0.505],
-    [0.072, 0.537],
-    [0.004, 0.548],
-  ].map(([x, y]) => new THREE.Vector2(x, y)),
-  10,
+  BODY_PROFILE.map(([x, y]) => new THREE.Vector2(x, y)),
+  BODY_SEGMENTS,
 )
 const HEM_GEO = new THREE.LatheGeometry(
-  [
-    [0.004, 0],
-    [0.082, 0.012],
-    [0.137, 0.052],
-    [0.169, 0.128],
-    [0.181, 0.156],
-  ].map(([x, y]) => new THREE.Vector2(x, y)),
-  10,
+  [...BODY_PROFILE.filter(([, y]) => y <= 0.158), [bodyRadius(0.158), 0.158] as [number, number]].map(
+    ([x, y]) => new THREE.Vector2(x, y),
+  ),
+  BODY_SEGMENTS,
 )
+const CENTER_SEAM_GEO = new THREE.TubeGeometry(
+  new THREE.CatmullRomCurve3(
+    [0.16, 0.2, 0.26, 0.32, 0.38, 0.44, 0.49, 0.525, 0.54].map((y) => new THREE.Vector3(0, y, bodyRadius(y) + 0.0025)),
+  ),
+  28,
+  0.0042,
+  4,
+  false,
+)
+const HEM_SEAM_GEO = new THREE.LatheGeometry(
+  [
+    [bodyRadius(0.154) * 0.999, 0.154],
+    [bodyRadius(0.157) * 1.004, 0.157],
+    [bodyRadius(0.16) * 1.004, 0.16],
+    [bodyRadius(0.163) * 0.999, 0.163],
+  ].map(([x, y]) => new THREE.Vector2(x, y)),
+  BODY_SEGMENTS,
+)
+const hoodCordGeometry = (sign: number) =>
+  new THREE.TubeGeometry(
+    new THREE.CatmullRomCurve3(
+      [0.525, 0.505, 0.48, 0.455].map((y) => {
+        const x = sign * 0.026
+        return new THREE.Vector3(x, y, Math.sqrt(Math.max(0, bodyRadius(y) ** 2 - x * x)) + 0.004)
+      }),
+    ),
+    10,
+    0.0045,
+    4,
+    false,
+  )
+const HOOD_CORDS_GEO = [hoodCordGeometry(-1), hoodCordGeometry(1)]
+
+/** A cloth ribbon that lies on, rather than floating in front of, the rounded coat. */
+const scarfTailGeometry = (sign: number, rows: number[][]) => {
+  const thickness = 0.027
+  const positions: number[] = []
+  const indices: number[] = []
+  for (const [y, bx, width] of rows) {
+    const xc = sign * bx
+    const xl = xc - width / 2
+    const xr = xc + width / 2
+    const zl = Math.sqrt(Math.max(0, bodyRadius(y) ** 2 - xl * xl)) + 0.008
+    const zr = Math.sqrt(Math.max(0, bodyRadius(y) ** 2 - xr * xr)) + 0.008
+    positions.push(xl, y, zl, xr, y, zr, xr, y, zr - thickness, xl, y, zl - thickness)
+  }
+  for (let j = 0; j < rows.length - 1; j++) {
+    const a = j * 4
+    const b = a + 4
+    // front
+    indices.push(a, b, b + 1, a, b + 1, a + 1)
+    // back
+    indices.push(a + 3, a + 2, b + 2, a + 3, b + 2, b + 3)
+    // left and right edges
+    indices.push(a, a + 3, b + 3, a, b + 3, b)
+    indices.push(a + 1, b + 1, b + 2, a + 1, b + 2, a + 2)
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  g.setIndex(indices)
+  g.computeVertexNormals()
+  return g
+}
+const TAIL_ROWS = [
+  [0.535, 0.016, 0.074],
+  [0.505, 0.025, 0.084],
+  [0.45, 0.033, 0.083],
+  [0.39, 0.038, 0.08],
+  [0.32, 0.039, 0.078],
+  [0.275, 0.041, 0.08],
+  [0.236, 0.043, 0.086],
+]
+const SECOND_TAIL_ROWS = [
+  [0.536, 0.04, 0.064],
+  [0.51, 0.072, 0.075],
+  [0.475, 0.093, 0.07],
+  [0.443, 0.105, 0.064],
+  [0.413, 0.108, 0.058],
+]
+const SCARF_TAIL_GEO = [scarfTailGeometry(-1, TAIL_ROWS), scarfTailGeometry(1, TAIL_ROWS)]
+const SCARF_SECOND_TAIL_GEO = scarfTailGeometry(1, SECOND_TAIL_ROWS)
+
+const scarfBottomZ = (x: number) => Math.sqrt(Math.max(0, bodyRadius(0.222) ** 2 - x * x)) + 0.014
 
 type HairStyle = 'long' | 'bob' | 'short'
 
@@ -62,12 +155,14 @@ interface DollProps {
   scale?: number
   coat: string
   skin?: string
+  width?: number
   hat?: { color: string; pom?: boolean }
   hair?: { color: string; style: HairStyle; fringe?: boolean }
   beard?: { color: string; scale?: number }
   glasses?: string
-  scarf?: { color: string; tail?: boolean; side?: number }
+  scarf?: { color: string; tail?: boolean; side?: number; second?: boolean }
   hood?: boolean
+  cords?: boolean
 }
 
 /** A wooden, low-poly matryoshka-style family member. */
@@ -78,12 +173,14 @@ export function Doll({
   scale = 1,
   coat,
   skin = '#d8a37e',
+  width = 1,
   hat,
   hair,
   beard,
   glasses,
   scarf,
   hood = false,
+  cords = true,
 }: DollProps) {
   const h = 0.6
   const skinMat = mat(skin, 0.86)
@@ -92,28 +189,24 @@ export function Doll({
   const hatColor = hat?.color ?? shade(coat, 1.08)
 
   return (
-    <group name={id} position={position} rotation={[0, rotation, 0]} scale={scale}>
+    <group name={id} position={position} rotation={[0, rotation, 0]} scale={[scale * FIGURE_WIDTH * width, scale, scale * FIGURE_WIDTH * width]}>
       <mesh geometry={BODY_GEO} material={mat(coat)} castShadow receiveShadow />
-      <mesh geometry={HEM_GEO} material={mat(coatDark)} scale={[1.022, 1, 1.022]} receiveShadow />
-      {/* soft vertical fold on the front of the coat */}
-      <mesh position={[0, 0.285, 0.169]} material={mat(shade(coat, 0.92))}>
-        <boxGeometry args={[0.012, 0.3, 0.012]} />
-      </mesh>
-      {!scarf && !hood && (
-        <mesh position={[0, 0.549, 0.006]} rotation={[Math.PI / 2, 0, 0]} material={mat(coatDark)}>
-          <torusGeometry args={[0.088, 0.021, 5, 12]} />
-        </mesh>
-      )}
+      <mesh geometry={HEM_GEO} material={mat(shade(coat, 0.88))} scale={[1.003, 1, 1.003]} receiveShadow />
+      {/* narrow center seam, visible both front and back */}
+      <mesh geometry={CENTER_SEAM_GEO} material={mat(shade(coat, 0.82))} />
+      <mesh geometry={CENTER_SEAM_GEO} rotation={[0, Math.PI, 0]} material={mat(shade(coat, 0.82))} />
+      <mesh geometry={HEM_SEAM_GEO} material={mat(shade(coat, 0.68))} />
 
       {[-1, 1].map((s) => (
         <group key={s}>
-          <mesh position={[s * 0.165, 0.35, 0.028]} rotation={[0, 0, s * 0.23]} material={mat(coat)} castShadow>
-            <capsuleGeometry args={[0.044, 0.115, 3, 8]} />
+          <mesh position={[s * 0.108, 0.474, 0.016]} geometry={SOFT} scale={[0.063, 0.071, 0.064]} material={mat(coat)} castShadow />
+          <mesh position={[s * 0.153, 0.388, 0.022]} rotation={[0, 0, s * 0.33]} material={mat(coat)} castShadow>
+            <cylinderGeometry args={[0.048, 0.06, 0.235, 8, 2]} />
           </mesh>
-          <mesh position={[s * 0.19, 0.257, 0.03]} rotation={[0, 0, s * 0.23]} material={mat(coatDark)}>
-            <cylinderGeometry args={[0.047, 0.05, 0.034, 8]} />
+          <mesh position={[s * 0.192, 0.279, 0.027]} rotation={[0, 0, s * 0.33]} material={mat(coatDark)}>
+            <cylinderGeometry args={[0.06, 0.062, 0.03, 8]} />
           </mesh>
-          <mesh position={[s * 0.202, 0.252, 0.055]} geometry={SOFT} scale={[0.044, 0.052, 0.046]} material={skinMat} />
+          <mesh position={[s * 0.2, 0.252, 0.05]} geometry={SOFT} scale={[0.043, 0.051, 0.045]} material={skinMat} castShadow />
         </group>
       ))}
 
@@ -128,55 +221,46 @@ export function Doll({
           </mesh>
           {scarf.tail && (
             <>
-              <mesh position={[(scarf.side ?? 1) * 0.035, 0.392, 0.168]} rotation={[0.06, 0, (scarf.side ?? 1) * 0.045]} material={mat(scarf.color)} castShadow>
-                <boxGeometry args={[0.074, 0.275, 0.034]} />
-              </mesh>
-              <mesh position={[(scarf.side ?? 1) * 0.07, 0.267, 0.174]} rotation={[0.06, 0, (scarf.side ?? 1) * 0.045]} material={mat(shade(scarf.color, 0.9))}>
-                <boxGeometry args={[0.018, 0.032, 0.036]} />
-              </mesh>
-              {[-0.024, 0, 0.024].map((dx) => (
+              <mesh geometry={SCARF_TAIL_GEO[(scarf.side ?? 1) < 0 ? 0 : 1]} material={mat(scarf.color, 0.86, 0, true)} castShadow />
+              {[-0.028, 0, 0.028].map((dx) => {
+                const x = (scarf.side ?? 1) * 0.043 + dx
+                return (
                 <mesh
                   key={dx}
-                  position={[(scarf.side ?? 1) * 0.035 + dx, 0.241, 0.181]}
-                  rotation={[0.06, 0, (scarf.side ?? 1) * 0.045]}
+                  position={[x, 0.219, scarfBottomZ(x)]}
                   material={mat(shade(scarf.color, 0.93))}
                 >
-                  <boxGeometry args={[0.014, 0.038, 0.027]} />
+                  <boxGeometry args={[0.015, 0.037, 0.024]} />
                 </mesh>
-              ))}
+                )
+              })}
             </>
+          )}
+          {scarf.second && (
+            <mesh geometry={SCARF_SECOND_TAIL_GEO} material={mat(scarf.color, 0.86, 0, true)} castShadow />
           )}
         </>
       )}
 
       {hood && (
         <>
-          <mesh position={[0, 0.53, 0.002]} rotation={[Math.PI / 2, 0, 0]} material={mat(shade(hatColor, 0.9))} castShadow>
-            <torusGeometry args={[0.092, 0.041, 6, 12]} />
+          <mesh position={[0, 0.507, 0.002]} rotation={[Math.PI / 2, 0, 0]} material={mat(shade(hatColor, 0.9))} castShadow>
+            <torusGeometry args={[0.094, 0.037, 6, 12]} />
           </mesh>
           <mesh position={[0, 0.535, -0.048]} geometry={SOFT} scale={[0.122, 0.098, 0.076]} material={mat(shade(coat, 0.92))} />
-          {[-1, 1].map((s) => (
-            <group key={s}>
-              <mesh position={[s * 0.028, 0.482, 0.152]} rotation={[0, 0, s * 0.1]} material={mat('#dbc7a0', 0.92)}>
-                <cylinderGeometry args={[0.005, 0.007, 0.078, 5]} />
-              </mesh>
-              <mesh position={[s * 0.086, 0.252, 0.174]} rotation={[0, 0, s * 0.64]} material={mat(shade(coat, 0.83))}>
-                <boxGeometry args={[0.13, 0.012, 0.012]} />
-              </mesh>
-            </group>
-          ))}
-          <mesh position={[0, 0.208, 0.172]} material={mat(shade(coat, 0.83))}>
-            <boxGeometry args={[0.145, 0.011, 0.012]} />
-          </mesh>
+          {cords &&
+            [-1, 1].map((s) => (
+              <mesh key={s} geometry={HOOD_CORDS_GEO[s < 0 ? 0 : 1]} material={mat('#dbc7a0', 0.92)} />
+            ))}
         </>
       )}
 
       {hair && hair.style !== 'short' && (
         <>
           <mesh
-            position={[0, h - (hair.style === 'long' ? 0.05 : 0.018), -0.03]}
+            position={[0, h - (hair.style === 'long' ? 0.05 : -0.007), -0.03]}
             geometry={SOFT}
-            scale={hair.style === 'long' ? [0.112, 0.13, 0.087] : [0.111, 0.108, 0.088]}
+            scale={hair.style === 'long' ? [0.112, 0.13, 0.087] : [0.111, 0.12, 0.09]}
             material={mat(hair.color, 0.92)}
             castShadow
           />
@@ -191,22 +275,18 @@ export function Doll({
               castShadow
             />
           ))}
-          {hair.style === 'long' &&
-            [-1, 1].map((s) => (
-              <mesh key={`curl${s}`} position={[s * 0.087, h - 0.116, 0.042]} rotation={[0, 0, s * 0.12]} geometry={SOFT} scale={[0.046, 0.069, 0.056]} material={mat(hair.color, 0.92)} castShadow />
-            ))}
         </>
       )}
       {hair && hair.style === 'short' && (
         <>
           {[-1, 1].map((s) => (
-            <mesh key={s} position={[s * 0.083, h + 0.004, 0.012]} geometry={SOFT} scale={[0.025, 0.047, 0.048]} material={mat(hair.color, 0.92)} />
+            <mesh key={s} position={[s * 0.083, h + 0.009, 0.024]} geometry={SOFT} scale={[0.018, 0.028, 0.022]} material={mat(hair.color, 0.92)} />
           ))}
-          <mesh position={[0, h + 0.026, -0.047]} geometry={SOFT} scale={[0.089, 0.058, 0.063]} material={mat(hair.color, 0.92)} />
+          <mesh position={[0, h + 0.012, -0.058]} geometry={SOFT} scale={[0.078, 0.035, 0.028]} material={mat(hair.color, 0.92)} />
         </>
       )}
       {hair?.fringe && (
-        <mesh position={[0, h + 0.037, 0.083]} geometry={SOFT} scale={[0.063, 0.022, 0.029]} material={mat(hair.color, 0.92)} />
+        <mesh position={[0, h + 0.028, 0.084]} geometry={SOFT} scale={[0.064, 0.024, 0.029]} material={mat(hair.color, 0.92)} />
       )}
 
       {[-1, 1].map((s) => (
@@ -218,19 +298,19 @@ export function Doll({
         <group scale={[beard.scale ?? 1, beard.scale ?? 1, beard.scale ?? 1]}>
           <mesh position={[0, h - 0.06, 0.028]} geometry={SOFT} scale={[0.104, 0.079, 0.102]} material={mat(beard.color, 0.94)} castShadow />
           {[-1, 1].map((s) => (
-            <mesh key={s} position={[s * 0.032, h - 0.019, 0.111]} rotation={[0, 0, s * 0.22]} geometry={SOFT} scale={[0.039, 0.017, 0.024]} material={mat(shade(beard.color, 1.08), 0.94)} />
+            <mesh key={s} position={[s * 0.032, h - 0.019, 0.111]} rotation={[0, 0, s * 0.22]} geometry={SOFT} scale={[0.039, 0.017, 0.024]} material={mat(shade(beard.color, 0.94), 0.94)} />
           ))}
         </group>
       )}
 
       {hat && (
         <>
-          <mesh position={[0, h + 0.047, 0.004]} geometry={HAT_DOME} scale={[0.111, 0.123, 0.108]} material={mat(hat.color)} castShadow receiveShadow />
-          <mesh position={[0, h + 0.05, 0.007]} rotation={[Math.PI / 2, 0, 0]} material={mat(shade(hat.color, 0.88))} castShadow>
+          <mesh position={[0, h + 0.046, 0.004]} geometry={HAT_DOME} scale={[0.123, 0.105, 0.116]} material={mat(hat.color)} castShadow receiveShadow />
+          <mesh position={[0, h + 0.045, 0.007]} rotation={[Math.PI / 2, 0, 0]} material={mat(shade(hat.color, 0.8))} castShadow>
             <torusGeometry args={[0.097, 0.023, 5, 12]} />
           </mesh>
           {hat.pom && (
-            <mesh position={[0, h + 0.181, 0.004]} geometry={SOFT} scale={[0.036, 0.036, 0.036]} material={mat(shade(hat.color, 1.07))} castShadow />
+            <mesh position={[0, h + 0.161, 0.004]} geometry={SOFT} scale={[0.035, 0.035, 0.035]} material={mat(shade(hat.color, 1.07))} castShadow />
           )}
         </>
       )}
@@ -307,7 +387,19 @@ const TAIL_GEO = new THREE.TubeGeometry(
 )
 
 /** The black family dog, lying down with branching antlers and a bright red nose. */
-export function AntlerDog({ position, rotation = 0, scale = 0.8, pitch = 0 }: { position: V3; rotation?: number; scale?: number; pitch?: number }) {
+export function AntlerDog({
+  position,
+  rotation = 0,
+  scale = 0.8,
+  pitch = 0,
+  animate = true,
+}: {
+  position: V3
+  rotation?: number
+  scale?: number
+  pitch?: number
+  animate?: boolean
+}) {
   const tail = useRef<THREE.Group>(null)
   const fur = mat('#25282c', 0.95)
   const furMid = mat('#34383c', 0.94)
@@ -315,7 +407,8 @@ export function AntlerDog({ position, rotation = 0, scale = 0.8, pitch = 0 }: { 
   const nose = new THREE.MeshStandardMaterial({ color: '#e03537', emissive: '#731317', emissiveIntensity: 0.55, roughness: 0.3, flatShading: true })
 
   useFrame(({ clock }) => {
-    if (tail.current) tail.current.rotation.y = 0.18 + Math.sin(clock.elapsedTime * 3.4) * 0.2
+    if (!tail.current) return
+    tail.current.rotation.y = animate ? 0.18 + Math.sin(clock.elapsedTime * 3.4) * 0.2 : 0.18
   })
 
   return (
@@ -368,6 +461,41 @@ export function AntlerDog({ position, rotation = 0, scale = 0.8, pitch = 0 }: { 
 
 type DollCast = Omit<DollProps, 'position' | 'rotation'> & { dx: number; dz: number }
 
+const frontKids: DollCast[] = [
+    { id: 'dark-haired-girl-amber-coat', dx: -1.088, dz: -0.36, scale: 0.75, width: 0.90, coat: '#b16d38', skin: '#d6a27e', hat: { color: '#bd8a45' }, hair: { color: '#2d2827', style: 'bob', fringe: true } },
+    { id: 'blue-hoodie-boy', dx: -0.66, dz: -0.36, scale: 0.65, width: 0.94, coat: '#2e6481', skin: '#dcaa86', hat: { color: '#3a7895' }, hood: true, hair: { color: '#3d3029', style: 'short', fringe: true } },
+    { id: 'green-hoodie-boy', dx: -0.252, dz: -0.36, scale: 0.61, width: 0.95, coat: '#528165', skin: '#d9a681', hat: { color: '#639475' }, hood: true, hair: { color: '#8b6a45', style: 'short', fringe: true } },
+    { id: 'pink-baby', dx: 0.123, dz: -0.36, scale: 0.43, width: 1.07, coat: '#cb7596', skin: '#e0b18f', hat: { color: '#dd8ca8', pom: true }, hood: true, cords: false },
+    { id: 'orange-hoodie-boy', dx: 0.493, dz: -0.36, scale: 0.58, width: 0.96, coat: '#a6532e', skin: '#d8a681', hat: { color: '#bf6d34' }, hood: true, hair: { color: '#6a4930', style: 'short', fringe: true } },
+    { id: 'blonde-girl-gold-coat', dx: 0.909, dz: -0.36, scale: 0.75, width: 0.90, coat: '#ba8640', skin: '#ddab87', hat: { color: '#c5924d' }, hair: { color: '#a97b46', style: 'long', fringe: true } },
+    { id: 'gray-hoodie-boy', dx: 1.318, dz: -0.36, scale: 0.53, width: 0.99, coat: '#4a5d6e', skin: '#d8a480', hat: { color: '#4a5d70' }, hood: true, hair: { color: '#3d3028', style: 'short', fringe: true } },
+  ]
+
+const middleAdults: DollCast[] = [
+    { id: 'blonde-mother', dx: -0.453, dz: 0.0, scale: 0.70, width: 0.90, coat: '#b78140', skin: '#dcaa86', hat: { color: '#c5914e' }, hair: { color: '#a27643', style: 'long' } },
+    { id: 'father-mustard-beanie', dx: 0.123, dz: 0.0, scale: 0.73, width: 0.94, coat: '#b37f40', skin: '#d7a27d', hat: { color: '#bd8948', pom: true }, hood: true, hair: { color: '#5c4431', style: 'short', fringe: true }, beard: { color: '#4d382a', scale: 0.98 }, glasses: '#493426' },
+    { id: 'green-beanie-young-man', dx: 0.688, dz: 0.0, scale: 0.80, width: 0.74, coat: '#4b7b60', skin: '#d8a783', hat: { color: '#5a8c6d' }, hair: { color: '#8c6a46', style: 'short', fringe: true } },
+  ]
+
+const backGrandparents: DollCast[] = [
+    { id: 'grandfather-slate-beard', dx: -0.92, dz: 0.36, scale: 0.77, width: 0.89, coat: '#566572', skin: '#d5a07c', beard: { color: '#594e43', scale: 1.02 } },
+    { id: 'grandmother-cream-scarf', dx: -0.3, dz: 0.36, scale: 0.63, width: 1.02, coat: '#a9513b', skin: '#d7a17d', hair: { color: '#a9a7a3', style: 'bob' }, scarf: { color: '#d9c6a2', tail: true, side: 1, second: true } },
+    { id: 'grandfather-blue-scarf', dx: 1.02, dz: 0.36, scale: 0.77, width: 0.88, coat: '#285b6d', skin: '#d3a07c', hair: { color: '#7b6957', style: 'short' }, glasses: '#49372b', scarf: { color: '#34758b', tail: true, side: -1 } },
+  ]
+
+/** The complete cast as it also appears, one by one, in the white character lab. */
+export const CHARACTER_CAST = [...frontKids, ...middleAdults, ...backGrandparents]
+export const CHARACTER_IDS = ['antler-dog', ...CHARACTER_CAST.map((c) => c.id)] as const
+
+/** A single figure at model scale, used by the white-background review lab. */
+export function CharacterFigure({ id }: { id: string }) {
+  if (id === 'antler-dog') return <AntlerDog position={[0, 0, 0]} scale={1} animate={false} />
+  const spec = CHARACTER_CAST.find((c) => c.id === id)
+  if (!spec) return null
+  const { dx: _dx, dz: _dz, scale: _scale, ...look } = spec
+  return <Doll {...look} position={[0, 0, 0]} rotation={0} scale={1} />
+}
+
 /** All 13 people from the reference stand in a three-row family group on the bridge, dog included. */
 export function VillageCharacters() {
   const bridgeZ = POND.z + 0.02
@@ -382,37 +510,13 @@ export function VillageCharacters() {
     }
   }
 
-  const frontKids: DollCast[] = [
-    { id: 'dark-haired-girl-amber-coat', dx: -1.09, dz: -0.36, scale: 0.69, coat: '#b16d38', skin: '#d6a27e', hat: { color: '#bd8a45' }, hair: { color: '#2d2827', style: 'bob', fringe: true } },
-    { id: 'blue-hoodie-boy', dx: -0.72, dz: -0.36, scale: 0.69, coat: '#2e6481', skin: '#dcaa86', hat: { color: '#3a7895' }, hood: true, hair: { color: '#3d3029', style: 'short', fringe: true } },
-    { id: 'green-hoodie-boy', dx: -0.19, dz: -0.36, scale: 0.69, coat: '#528165', skin: '#d9a681', hat: { color: '#639475' }, hood: true, hair: { color: '#8b6a45', style: 'short', fringe: true } },
-    { id: 'pink-baby', dx: 0.1, dz: -0.36, scale: 0.45, coat: '#cb7596', skin: '#e0b18f', hat: { color: '#dd8ca8', pom: true }, hair: { color: '#8c6748', style: 'short' } },
-    { id: 'orange-hoodie-boy', dx: 0.39, dz: -0.36, scale: 0.69, coat: '#a6532e', skin: '#d8a681', hat: { color: '#bf6d34' }, hood: true, hair: { color: '#6a4930', style: 'short', fringe: true } },
-    { id: 'blonde-girl-gold-coat', dx: 0.93, dz: -0.36, scale: 0.69, coat: '#ba8640', skin: '#ddab87', hat: { color: '#c5924d' }, hair: { color: '#b1814d', style: 'long', fringe: true } },
-    { id: 'gray-hoodie-boy', dx: 1.29, dz: -0.36, scale: 0.69, coat: '#4a5d6e', skin: '#d8a480', hat: { color: '#4a5d70' }, hood: true, hair: { color: '#3d3028', style: 'short', fringe: true } },
-  ]
-
-  const middleAdults: DollCast[] = [
-    { id: 'blonde-mother', dx: -0.455, dz: 0.0, scale: 0.79, coat: '#b78140', skin: '#dcaa86', hat: { color: '#c5914e' }, hair: { color: '#b5844c', style: 'long', fringe: true } },
-    { id: 'father-mustard-beanie', dx: 0.1, dz: 0.0, scale: 0.81, coat: '#b37f40', skin: '#d7a27d', hat: { color: '#bd8948', pom: true }, hood: true, hair: { color: '#5c4431', style: 'short', fringe: true }, beard: { color: '#4d382a', scale: 0.98 }, glasses: '#493426' },
-    { id: 'green-beanie-young-man', dx: 0.66, dz: 0.0, scale: 0.79, coat: '#4b7b60', skin: '#d8a783', hat: { color: '#5a8c6d' }, hair: { color: '#8c6a46', style: 'short', fringe: true } },
-  ]
-
-  const backGrandparents: DollCast[] = [
-    { id: 'grandfather-slate-beard', dx: -0.92, dz: 0.36, scale: 0.78, coat: '#566572', skin: '#d5a07c', hair: { color: '#887f73', style: 'short' }, beard: { color: '#695d51', scale: 1.02 } },
-    { id: 'grandmother-cream-scarf', dx: -0.3, dz: 0.36, scale: 0.75, coat: '#a9513b', skin: '#d7a17d', hair: { color: '#a9a7a3', style: 'bob', fringe: true }, scarf: { color: '#d9c6a2', tail: true, side: 1 } },
-    { id: 'grandfather-blue-scarf', dx: 1.02, dz: 0.36, scale: 0.78, coat: '#285b6d', skin: '#d3a07c', hair: { color: '#7b6957', style: 'short' }, glasses: '#49372b', scarf: { color: '#34758b', tail: true, side: -1 } },
-  ]
-
-  const cast = [...frontKids, ...middleAdults, ...backGrandparents]
-
   // The antlered dog takes the end of the bridge, sitting beside the family in the middle row.
   const dogX = POND.x - 1.52
   const dogScale = 0.72
 
   return (
     <group name="village-characters">
-      {cast.map(({ dx, dz, scale, ...look }) => (
+      {CHARACTER_CAST.map(({ dx, dz, scale, ...look }) => (
         <Doll key={look.id} {...look} {...onBridge(dx, dz, scale ?? 1)} />
       ))}
       <AntlerDog position={[dogX, bridgeDeckHeight(dogX) + 0.004, bridgeZ + 0.26]} rotation={facing} scale={dogScale} />

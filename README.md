@@ -106,7 +106,15 @@ Die Figuren aus `character_reference.jpeg` sind als eigene Low-Poly-Figuren umge
 Alle 13 Figuren und der Hund stehen in drei Reihen auf der verbreiterten Bogenbrücke: die Kinder mit dem Baby
 vorn, die Eltern in der Mitte, die Großeltern hinten und der Hund am Ende der Gruppe. Die Figuren haben
 zusätzliche Details wie gestrickte Mützen, Haarlocken, Schals mit Fransen, runde Brillen, Bärte, Hoodie-Kapuzen
-mit Kordeln, Taschen und Ärmelbündchen erhalten.
+mit Kordeln und Ärmelbündchen erhalten. Körperform, Breite und relative Größe jeder Figur wurden an den
+Silhouetten der Referenz ausgerichtet.
+
+### Weißes Charakter-Labor
+
+Jede Figur lässt sich einzeln vor rein weißem Hintergrund prüfen – z. B. mit
+`/?lab=father-mustard-beanie&angle=45&zoom=1100`. Mit `angle=0…315` sind acht Rundum-Ansichten
+(vorn, 45°, seitlich, hinten …) möglich. Die Übersichtssheets in `artifacts/character-lab/final/`
+enthalten Kacheln für alle 14 Figuren und alle acht Blickwinkel.
 
 ## Technik
 
