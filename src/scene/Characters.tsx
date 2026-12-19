@@ -23,7 +23,6 @@ function shade(color: string, factor: number) {
 
 const FACE = new THREE.IcosahedronGeometry(1, 1)
 const SOFT = new THREE.IcosahedronGeometry(1, 1)
-const HAT_DOME = new THREE.SphereGeometry(1, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2)
 
 // The reference figurines are noticeably tall and slender. Every prop keeps the
 // model's vertical proportions while the complete figure is narrowed by this ratio.
@@ -146,7 +145,146 @@ const SCARF_SECOND_TAIL_GEO = scarfTailGeometry(1, SECOND_TAIL_ROWS)
 
 const scarfBottomZ = (x: number) => Math.sqrt(Math.max(0, bodyRadius(0.222) ** 2 - x * x)) + 0.014
 
-type HairStyle = 'long' | 'bob' | 'short'
+type HairStyle = 'grandma' | 'long' | 'bob' | 'side' | 'fringe' | 'none'
+
+type Point2 = [number, number]
+
+function extrudePatch(points: Point2[], depth: number, bevel: number, hole?: Point2[]) {
+  const shape = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)))
+  if (hole) shape.holes.push(new THREE.Path(hole.map(([x, y]) => new THREE.Vector2(x, y))))
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth,
+    bevelEnabled: bevel > 0,
+    bevelSegments: 1,
+    bevelSize: bevel,
+    bevelThickness: bevel,
+    curveSegments: 1,
+  })
+  geometry.translate(0, 0, -depth / 2)
+  return geometry
+}
+
+const oval = (cx: number, cy: number, rx: number, ry: number, n = 16): Point2[] =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2
+    return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry] as Point2
+  })
+
+/** Mirror a traced hair lock around x = 0. */
+const mirrored = (points: Point2[]): Point2[] => points.map(([x, y]) => [-x, y])
+
+const grandmaCrown = extrudePatch(
+  [
+    [-0.125, 0.62], [-0.125, 0.665], [-0.104, 0.712], [-0.065, 0.742], [-0.022, 0.751], [0, 0.742],
+    [0.022, 0.751], [0.065, 0.742], [0.104, 0.712], [0.125, 0.665], [0.125, 0.62], [0.1, 0.666],
+    [0.07, 0.692], [0.04, 0.698], [0.015, 0.684], [0, 0.674], [-0.015, 0.684], [-0.04, 0.698],
+    [-0.07, 0.692], [-0.1, 0.666],
+  ],
+  0.13,
+  0.014,
+)
+const grandmaCurlL = extrudePatch(
+  [[-0.12, 0.64], [-0.145, 0.615], [-0.148, 0.58], [-0.136, 0.545], [-0.115, 0.51], [-0.096, 0.493], [-0.08, 0.515], [-0.075, 0.555], [-0.083, 0.595], [-0.097, 0.625]],
+  0.13,
+  0.014,
+)
+const longLockL = extrudePatch(
+  [[-0.02, 0.64], [-0.06, 0.648], [-0.096, 0.645], [-0.123, 0.63], [-0.136, 0.605], [-0.132, 0.56], [-0.123, 0.49], [-0.112, 0.43], [-0.088, 0.412], [-0.073, 0.423], [-0.073, 0.48], [-0.072, 0.55], [-0.065, 0.61], [-0.045, 0.63]],
+  0.09,
+  0.012,
+)
+const bobLockL = extrudePatch(
+  [[-0.02, 0.64], [-0.075, 0.648], [-0.112, 0.642], [-0.133, 0.625], [-0.136, 0.59], [-0.127, 0.53], [-0.11, 0.485], [-0.085, 0.46], [-0.06, 0.48], [-0.055, 0.53], [-0.06, 0.59], [-0.055, 0.625], [-0.035, 0.638]],
+  0.09,
+  0.012,
+)
+const HAIR_GEO = {
+  side: extrudePatch(
+    [[-0.102, 0.627], [-0.116, 0.61], [-0.12, 0.58], [-0.111, 0.55], [-0.095, 0.544], [-0.088, 0.577], [-0.086, 0.607], [-0.092, 0.63]],
+    0.11,
+    0.009,
+  ),
+  sideMirror: extrudePatch(
+    [[0.102, 0.627], [0.116, 0.61], [0.12, 0.58], [0.111, 0.55], [0.095, 0.544], [0.088, 0.577], [0.086, 0.607], [0.092, 0.63]],
+    0.11,
+    0.009,
+  ),
+}
+const HAIR_PARTS = {
+  grandma: [
+    { geometry: grandmaCrown, z: -0.018 },
+    { geometry: grandmaCurlL, z: -0.018 },
+    { geometry: extrudePatch(mirrored([[-0.12, 0.64], [-0.145, 0.615], [-0.148, 0.58], [-0.136, 0.545], [-0.115, 0.51], [-0.096, 0.493], [-0.08, 0.515], [-0.075, 0.555], [-0.083, 0.595], [-0.097, 0.625]]), 0.13, 0.014), z: -0.018 },
+  ],
+  long: [
+    { geometry: longLockL, z: 0.018 },
+    { geometry: extrudePatch(mirrored([[-0.02, 0.64], [-0.06, 0.648], [-0.096, 0.645], [-0.123, 0.63], [-0.136, 0.605], [-0.132, 0.56], [-0.123, 0.49], [-0.112, 0.43], [-0.088, 0.412], [-0.073, 0.423], [-0.073, 0.48], [-0.072, 0.55], [-0.065, 0.61], [-0.045, 0.63]]), 0.09, 0.012), z: 0.018 },
+  ],
+  bob: [
+    { geometry: bobLockL, z: 0.018 },
+    { geometry: extrudePatch(mirrored([[-0.02, 0.64], [-0.075, 0.648], [-0.112, 0.642], [-0.133, 0.625], [-0.136, 0.59], [-0.127, 0.53], [-0.11, 0.485], [-0.085, 0.46], [-0.06, 0.48], [-0.055, 0.53], [-0.06, 0.59], [-0.055, 0.625], [-0.035, 0.638]]), 0.09, 0.012), z: 0.018 },
+  ],
+}
+
+const FRINGE_GEO = extrudePatch(
+  [[-0.086, 0.676], [-0.05, 0.692], [-0.012, 0.686], [0.026, 0.689], [0.063, 0.686], [0.089, 0.667], [0.081, 0.642], [0.057, 0.653], [0.027, 0.634], [0.002, 0.648], [-0.03, 0.634], [-0.052, 0.654], [-0.08, 0.64]],
+  0.025,
+  0.006,
+)
+FRINGE_GEO.translate(0, -0.038, 0)
+
+const BEARD_GEO = {
+  gray: extrudePatch(
+    [
+      [-0.096, 0.612], [-0.109, 0.596], [-0.115, 0.565], [-0.105, 0.53], [-0.086, 0.505], [-0.057, 0.489],
+      [-0.03, 0.486], [-0.01, 0.5], [0, 0.507], [0.01, 0.5], [0.03, 0.486], [0.057, 0.489], [0.086, 0.505],
+      [0.105, 0.53], [0.115, 0.565], [0.109, 0.596], [0.096, 0.612], [0.086, 0.606], [0.077, 0.583],
+      [0.058, 0.568], [0.038, 0.561], [0.02, 0.566], [0, 0.564], [-0.02, 0.566], [-0.038, 0.561],
+      [-0.058, 0.568], [-0.077, 0.583], [-0.086, 0.606],
+    ],
+    0.065,
+    0.012,
+  ),
+  brown: extrudePatch(
+    [
+      [-0.106, 0.615], [-0.12, 0.596], [-0.124, 0.565], [-0.114, 0.525], [-0.092, 0.497], [-0.058, 0.479],
+      [0, 0.469], [0.058, 0.479], [0.092, 0.497], [0.114, 0.525], [0.124, 0.565], [0.12, 0.596],
+      [0.106, 0.615], [0.092, 0.607], [0.08, 0.579], [0.058, 0.558], [0.034, 0.549], [0, 0.546],
+      [-0.034, 0.549], [-0.058, 0.558], [-0.08, 0.579], [-0.092, 0.607],
+    ],
+    0.07,
+    0.012,
+  ),
+}
+const MOUSTACHE_GEO = [-1, 1].map((s) =>
+  extrudePatch(
+    [[0.006, 0.594], [0.026, 0.601], [0.057, 0.591], [0.078, 0.575], [0.071, 0.561], [0.044, 0.564], [0.018, 0.569], [0.006, 0.571]].map(([x, y]) => [s * x, y] as Point2),
+    0.036,
+    0.007,
+  ),
+)
+
+const hatGeometry = (height: number, radius: number) =>
+  new THREE.LatheGeometry(
+    [
+      [radius * 0.94, 0],
+      [radius * 1.03, 0.008],
+      [radius * 1.035, 0.034],
+      [radius * 0.985, height * 0.33],
+      [radius * 0.93, height * 0.56],
+      [radius * 0.8, height * 0.74],
+      [radius * 0.58, height * 0.885],
+      [radius * 0.3, height * 0.97],
+      [0.001, height],
+    ].map(([x, y]) => new THREE.Vector2(x, y)),
+    10,
+  )
+const HAT_GEO = {
+  beanie: hatGeometry(0.145, 0.128),
+  soft: hatGeometry(0.112, 0.132),
+  knit: hatGeometry(0.118, 0.124),
+  baby: hatGeometry(0.109, 0.126),
+}
 
 interface DollProps {
   id: string
@@ -156,9 +294,9 @@ interface DollProps {
   coat: string
   skin?: string
   width?: number
-  hat?: { color: string; pom?: boolean }
+  hat?: { color: string; pom?: boolean; kind?: 'beanie' | 'soft' | 'knit' | 'baby' }
   hair?: { color: string; style: HairStyle; fringe?: boolean }
-  beard?: { color: string; scale?: number }
+  beard?: { color: string; kind: 'gray' | 'brown' }
   glasses?: string
   scarf?: { color: string; tail?: boolean; side?: number; second?: boolean }
   hood?: boolean
@@ -255,38 +393,45 @@ export function Doll({
         </>
       )}
 
-      {hair && hair.style !== 'short' && (
+      {hair && hair.style !== 'none' && (
         <>
-          <mesh
-            position={[0, h - (hair.style === 'long' ? 0.05 : -0.007), -0.03]}
-            geometry={SOFT}
-            scale={hair.style === 'long' ? [0.112, 0.13, 0.087] : [0.111, 0.12, 0.09]}
-            material={mat(hair.color, 0.92)}
-            castShadow
-          />
-          {[-1, 1].map((s) => (
-            <mesh
-              key={s}
-              position={[s * 0.089, h - (hair.style === 'long' ? 0.07 : 0.04), 0.018]}
-              rotation={[0, 0, s * 0.06]}
-              geometry={SOFT}
-              scale={hair.style === 'long' ? [0.036, 0.122, 0.058] : [0.034, 0.085, 0.055]}
-              material={mat(hair.color, 0.92)}
-              castShadow
-            />
-          ))}
+          {hair.style === 'grandma' && (
+            <>
+              <mesh position={[0, 0.585, -0.04]} geometry={SOFT} scale={[0.113, 0.122, 0.08]} material={mat(hair.color, 0.93)} castShadow receiveShadow />
+              {[-1, 1].map((s) => (
+                <group key={s}>
+                  <mesh position={[s * 0.046, 0.706, 0.006]} rotation={[0, 0, -s * 0.3]} geometry={SOFT} scale={[0.073, 0.053, 0.078]} material={mat(hair.color, 0.93)} castShadow />
+                  <mesh position={[s * 0.112, 0.632, 0.013]} rotation={[0, 0, s * 0.18]} geometry={SOFT} scale={[0.035, 0.072, 0.059]} material={mat(hair.color, 0.93)} castShadow />
+                  <mesh position={[s * 0.114, 0.565, 0.026]} rotation={[0, 0, s * 0.24]} geometry={SOFT} scale={[0.043, 0.063, 0.055]} material={mat(hair.color, 0.93)} castShadow />
+                </group>
+              ))}
+            </>
+          )}
+          {(hair.style === 'long' || hair.style === 'bob') && (
+            <>
+              <mesh
+                position={[0, 0.56, -0.045]}
+                geometry={SOFT}
+                scale={[0.112, 0.12, 0.065]}
+                material={mat(hair.color, 0.93)}
+                castShadow
+                receiveShadow
+              />
+              {HAIR_PARTS[hair.style].map((part, i) => (
+                <mesh key={i} position={[0, 0, part.z]} geometry={part.geometry} material={mat(hair.color, 0.93)} castShadow receiveShadow />
+              ))}
+            </>
+          )}
+          {hair.style === 'side' && (
+            <>
+              <mesh position={[0, 0, -0.018]} geometry={HAIR_GEO.side} material={mat(hair.color, 0.93)} castShadow />
+              <mesh position={[0, 0, -0.018]} geometry={HAIR_GEO.sideMirror} material={mat(hair.color, 0.93)} castShadow />
+            </>
+          )}
+          {(hair.style === 'fringe' || hair.style === 'bob' || hair.fringe) && (
+            <mesh position={[0, 0, 0.094]} geometry={FRINGE_GEO} material={mat(hair.color, 0.93)} castShadow />
+          )}
         </>
-      )}
-      {hair && hair.style === 'short' && (
-        <>
-          {[-1, 1].map((s) => (
-            <mesh key={s} position={[s * 0.083, h + 0.009, 0.024]} geometry={SOFT} scale={[0.018, 0.028, 0.022]} material={mat(hair.color, 0.92)} />
-          ))}
-          <mesh position={[0, h + 0.012, -0.058]} geometry={SOFT} scale={[0.078, 0.035, 0.028]} material={mat(hair.color, 0.92)} />
-        </>
-      )}
-      {hair?.fringe && (
-        <mesh position={[0, h + 0.028, 0.084]} geometry={SOFT} scale={[0.064, 0.024, 0.029]} material={mat(hair.color, 0.92)} />
       )}
 
       {[-1, 1].map((s) => (
@@ -295,28 +440,38 @@ export function Doll({
       <mesh position={[0, h, 0.012]} geometry={FACE} scale={[0.094, 0.103, 0.092]} material={skinMat} castShadow receiveShadow />
 
       {beard && (
-        <group scale={[beard.scale ?? 1, beard.scale ?? 1, beard.scale ?? 1]}>
-          <mesh position={[0, h - 0.06, 0.028]} geometry={SOFT} scale={[0.104, 0.079, 0.102]} material={mat(beard.color, 0.94)} castShadow />
-          {[-1, 1].map((s) => (
-            <mesh key={s} position={[s * 0.032, h - 0.019, 0.111]} rotation={[0, 0, s * 0.22]} geometry={SOFT} scale={[0.039, 0.017, 0.024]} material={mat(shade(beard.color, 0.94), 0.94)} />
+        <>
+          <mesh
+            position={[0, beard.kind === 'brown' ? 0.535 : 0.545, 0.042]}
+            geometry={SOFT}
+            scale={beard.kind === 'brown' ? [0.102, 0.067, 0.072] : [0.09, 0.055, 0.062]}
+            material={mat(beard.color, 0.93)}
+            castShadow
+          />
+          <mesh position={[0, 0, 0.074]} geometry={BEARD_GEO[beard.kind]} material={mat(beard.color, 0.93)} castShadow />
+          {MOUSTACHE_GEO.map((g, i) => (
+            <mesh key={i} position={[0, 0, 0.105]} geometry={g} material={mat(shade(beard.color, 0.92), 0.93)} castShadow />
           ))}
-        </group>
+        </>
       )}
 
       {hat && (
         <>
-          <mesh position={[0, h + 0.046, 0.004]} geometry={HAT_DOME} scale={[0.123, 0.105, 0.116]} material={mat(hat.color)} castShadow receiveShadow />
-          <mesh position={[0, h + 0.045, 0.007]} rotation={[Math.PI / 2, 0, 0]} material={mat(shade(hat.color, 0.8))} castShadow>
-            <torusGeometry args={[0.097, 0.023, 5, 12]} />
-          </mesh>
+          <mesh position={[0, 0.632, 0.006]} geometry={HAT_GEO[hat.kind ?? 'knit']} material={mat(hat.color)} castShadow receiveShadow />
           {hat.pom && (
-            <mesh position={[0, h + 0.161, 0.004]} geometry={SOFT} scale={[0.035, 0.035, 0.035]} material={mat(shade(hat.color, 1.07))} castShadow />
+            <mesh
+              position={[0, hat.kind === 'beanie' ? 0.802 : 0.758, 0.006]}
+              geometry={SOFT}
+              scale={[0.035, 0.035, 0.035]}
+              material={mat(shade(hat.color, 1.07))}
+              castShadow
+            />
           )}
         </>
       )}
 
       {glasses && (
-        <group position={[0, h + 0.007, 0.106]}>
+        <group position={[0, h + 0.007, 0.118]}>
           {[-1, 1].map((s) => (
             <group key={s}>
               <mesh position={[s * 0.04, 0, 0]} material={mat(glasses, 0.38, 0.3)}>
@@ -466,25 +621,25 @@ export function AntlerDog({
 type DollCast = Omit<DollProps, 'position' | 'rotation'> & { dx: number; dz: number }
 
 const frontKids: DollCast[] = [
-    { id: 'dark-haired-girl-amber-coat', dx: -1.088, dz: -0.36, scale: 0.75, width: 0.90, coat: '#b16d38', skin: '#d6a27e', hat: { color: '#bd8a45' }, hair: { color: '#2d2827', style: 'bob', fringe: true } },
-    { id: 'blue-hoodie-boy', dx: -0.66, dz: -0.36, scale: 0.65, width: 0.94, coat: '#2e6481', skin: '#dcaa86', hat: { color: '#3a7895' }, hood: true, hair: { color: '#3d3029', style: 'short', fringe: true } },
-    { id: 'green-hoodie-boy', dx: -0.252, dz: -0.36, scale: 0.61, width: 0.95, coat: '#528165', skin: '#d9a681', hat: { color: '#639475' }, hood: true, hair: { color: '#8b6a45', style: 'short', fringe: true } },
-    { id: 'pink-baby', dx: 0.123, dz: -0.36, scale: 0.43, width: 1.07, coat: '#cb7596', skin: '#e0b18f', hat: { color: '#dd8ca8', pom: true }, hood: true, cords: false },
-    { id: 'orange-hoodie-boy', dx: 0.493, dz: -0.36, scale: 0.58, width: 0.96, coat: '#a6532e', skin: '#d8a681', hat: { color: '#bf6d34' }, hood: true, hair: { color: '#6a4930', style: 'short', fringe: true } },
-    { id: 'blonde-girl-gold-coat', dx: 0.909, dz: -0.36, scale: 0.75, width: 0.90, coat: '#ba8640', skin: '#ddab87', hat: { color: '#c5924d' }, hair: { color: '#a97b46', style: 'long', fringe: true } },
-    { id: 'gray-hoodie-boy', dx: 1.318, dz: -0.36, scale: 0.53, width: 0.99, coat: '#4a5d6e', skin: '#d8a480', hat: { color: '#4a5d70' }, hood: true, hair: { color: '#3d3028', style: 'short', fringe: true } },
+    { id: 'dark-haired-girl-amber-coat', dx: -1.088, dz: -0.36, scale: 0.76, width: 0.90, coat: '#b16d38', skin: '#d6a27e', hat: { color: '#bd8a45', kind: 'soft' }, hair: { color: '#2d2827', style: 'bob' } },
+    { id: 'blue-hoodie-boy', dx: -0.66, dz: -0.36, scale: 0.655, width: 0.94, coat: '#2e6481', skin: '#dcaa86', hat: { color: '#3a7895', kind: 'knit' }, hood: true, hair: { color: '#3d3029', style: 'fringe' } },
+    { id: 'green-hoodie-boy', dx: -0.252, dz: -0.36, scale: 0.613, width: 0.95, coat: '#528165', skin: '#d9a681', hat: { color: '#639475', kind: 'knit' }, hood: true, hair: { color: '#b18b54', style: 'fringe' } },
+    { id: 'pink-baby', dx: 0.123, dz: -0.36, scale: 0.43, width: 1.07, coat: '#cb7596', skin: '#e0b18f', hat: { color: '#dd8ca8', pom: true, kind: 'baby' }, hood: true, cords: false },
+    { id: 'orange-hoodie-boy', dx: 0.493, dz: -0.36, scale: 0.579, width: 0.96, coat: '#a6532e', skin: '#d8a681', hat: { color: '#bf6d34', kind: 'knit' }, hood: true, hair: { color: '#a98152', style: 'fringe' } },
+    { id: 'blonde-girl-gold-coat', dx: 0.909, dz: -0.36, scale: 0.758, width: 0.90, coat: '#ba8640', skin: '#ddab87', hat: { color: '#c5924d', kind: 'soft' }, hair: { color: '#a97b46', style: 'long', fringe: true } },
+    { id: 'gray-hoodie-boy', dx: 1.318, dz: -0.36, scale: 0.53, width: 0.99, coat: '#4a5d6e', skin: '#d8a480', hat: { color: '#4a5d70', kind: 'knit' }, hood: true, hair: { color: '#3d3028', style: 'fringe' } },
   ]
 
 const middleAdults: DollCast[] = [
-    { id: 'blonde-mother', dx: -0.453, dz: 0.0, scale: 0.70, width: 0.90, coat: '#b78140', skin: '#dcaa86', hat: { color: '#c5914e' }, hair: { color: '#a27643', style: 'long' } },
-    { id: 'father-mustard-beanie', dx: 0.123, dz: 0.0, scale: 0.73, width: 0.94, coat: '#b37f40', skin: '#d7a27d', hat: { color: '#bd8948', pom: true }, hood: true, hair: { color: '#5c4431', style: 'short', fringe: true }, beard: { color: '#4d382a', scale: 0.98 }, glasses: '#493426' },
-    { id: 'green-beanie-young-man', dx: 0.688, dz: 0.0, scale: 0.80, width: 0.74, coat: '#4b7b60', skin: '#d8a783', hat: { color: '#5a8c6d' }, hair: { color: '#8c6a46', style: 'short', fringe: true } },
+    { id: 'blonde-mother', dx: -0.453, dz: 0.0, scale: 0.708, width: 0.90, coat: '#b78140', skin: '#dcaa86', hat: { color: '#c5914e', kind: 'soft' }, hair: { color: '#a27643', style: 'long' } },
+    { id: 'father-mustard-beanie', dx: 0.123, dz: 0.0, scale: 0.695, width: 0.98, coat: '#b37f40', skin: '#d7a27d', hat: { color: '#bd8948', pom: true, kind: 'beanie' }, hood: true, beard: { color: '#4d382a', kind: 'brown' }, glasses: '#493426' },
+    { id: 'green-beanie-young-man', dx: 0.688, dz: 0.0, scale: 0.799, width: 0.74, coat: '#4b7b60', skin: '#d8a783', hat: { color: '#5a8c6d', kind: 'knit' }, hair: { color: '#9a7747', style: 'fringe' } },
   ]
 
 const backGrandparents: DollCast[] = [
-    { id: 'grandfather-slate-beard', dx: -0.92, dz: 0.36, scale: 0.77, width: 0.89, coat: '#566572', skin: '#d5a07c', beard: { color: '#594e43', scale: 1.02 } },
-    { id: 'grandmother-cream-scarf', dx: -0.3, dz: 0.36, scale: 0.63, width: 1.02, coat: '#a9513b', skin: '#d7a17d', hair: { color: '#a9a7a3', style: 'bob' }, scarf: { color: '#d9c6a2', tail: true, side: 1, second: true } },
-    { id: 'grandfather-blue-scarf', dx: 1.02, dz: 0.36, scale: 0.77, width: 0.88, coat: '#285b6d', skin: '#d3a07c', hair: { color: '#7b6957', style: 'short' }, glasses: '#49372b', scarf: { color: '#34758b', tail: true, side: -1 } },
+    { id: 'grandfather-slate-beard', dx: -0.92, dz: 0.36, scale: 0.765, width: 0.89, coat: '#566572', skin: '#d5a07c', beard: { color: '#594e43', kind: 'gray' } },
+    { id: 'grandmother-cream-scarf', dx: -0.3, dz: 0.36, scale: 0.604, width: 1.06, coat: '#a9513b', skin: '#d7a17d', hair: { color: '#a9a7a3', style: 'grandma' }, scarf: { color: '#d9c6a2', tail: true, side: 1, second: true } },
+    { id: 'grandfather-blue-scarf', dx: 1.02, dz: 0.36, scale: 0.77, width: 0.88, coat: '#285b6d', skin: '#d3a07c', hair: { color: '#745d47', style: 'side' }, glasses: '#49372b', scarf: { color: '#34758b', tail: true, side: -1 } },
   ]
 
 /** The complete cast as it also appears, one by one, in the white character lab. */

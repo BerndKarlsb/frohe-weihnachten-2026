@@ -109,12 +109,18 @@ zusätzliche Details wie gestrickte Mützen, Haarlocken, Schals mit Fransen, run
 mit Kordeln und Ärmelbündchen erhalten. Körperform, Breite und relative Größe jeder Figur wurden an den
 Silhouetten der Referenz ausgerichtet.
 
+Für den direkten Vergleich liegt unter `character_references/` für jede Figur ein eigener, aus
+`character_reference.jpeg` ausgeschnittener Referenz-Crop. Die Gesichter, Haare, Mützen, Bärte und Schals
+wurden anschließend mit diesen Einzelreferenzen neu modelliert und erst nach der Prüfung wieder auf die
+Brücke gesetzt.
+
 ### Weißes Charakter-Labor
 
 Jede Figur lässt sich einzeln vor rein weißem Hintergrund prüfen – z. B. mit
 `/?lab=father-mustard-beanie&angle=45&zoom=1100`. Mit `angle=0…315` sind acht Rundum-Ansichten
 (vorn, 45°, seitlich, hinten …) möglich. Die Übersichtssheets in `artifacts/character-lab/final/`
-enthalten Kacheln für alle 14 Figuren und alle acht Blickwinkel.
+enthalten Kacheln für alle 14 Figuren und alle acht Blickwinkel; die jeweilige Einzelreferenz liegt
+als `character_references/<name>.png` daneben.
 
 ## Technik
 
