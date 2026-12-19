@@ -92,35 +92,23 @@ Für die echten Medien ist das nicht nötig.
 
 Welches der 14 Geschenke das „echte“ ist, wird nicht vorab festgelegt: Das zuletzt geöffnete Geschenk ist immer das echte.
 
-## Charaktere
+## Charaktere (in Prüfung, noch nicht im Dorf)
 
-Die Figuren aus `character_reference.jpeg` sind als eigene Low-Poly-Figuren umgesetzt:
+Die handgebauten Low-Poly-Figuren wurden verworfen und aus dem Dorf entfernt. Unter `character_references/`
+liegt für jede Figur ein eigener, aus `character_reference.jpeg` ausgeschnittener Referenz-Crop.
+Aus diesen Einzelreferenzen wurden transparente, originale Zeichenvorlagen für 14 einzelne Charaktere
+erzeugt (`public/characters/art/`): Großeltern, Eltern, Jugendlicher, Mädchen, Jungen, Baby und Hund.
 
-* **Großeltern:** graubärtiger Opa im blaugrauen Mantel, Oma mit grauem Bob, cremefarbenem Schal und rotem Mantel,
-  Opa mit runder Brille und blauem Schal
-* **Eltern:** bärtiger Papa mit runder Brille und senffarbener Pommelmütze, blonde Mama mit goldener Mütze
-* **Kinder & Jugendliche:** junger Mann in grüner Mütze, blondes Mädchen in Gold, dunkelhaariges Mädchen in Bernstein,
-  vier Jungen in blauen, grünen, orangefarbenen und grauen Hoodies sowie das Baby in Pink
-* **Hund:** schwarzer Hund mit verzweigtem Rentiergeweih und roter Nase
-
-Alle 13 Figuren und der Hund stehen in drei Reihen auf der verbreiterten Bogenbrücke: die Kinder mit dem Baby
-vorn, die Eltern in der Mitte, die Großeltern hinten und der Hund am Ende der Gruppe. Die Figuren haben
-zusätzliche Details wie gestrickte Mützen, Haarlocken, Schals mit Fransen, runde Brillen, Bärte, Hoodie-Kapuzen
-mit Kordeln und Ärmelbündchen erhalten. Körperform, Breite und relative Größe jeder Figur wurden an den
-Silhouetten der Referenz ausgerichtet.
-
-Für den direkten Vergleich liegt unter `character_references/` für jede Figur ein eigener, aus
-`character_reference.jpeg` ausgeschnittener Referenz-Crop. Die Gesichter, Haare, Mützen, Bärte und Schals
-wurden anschließend mit diesen Einzelreferenzen neu modelliert und erst nach der Prüfung wieder auf die
-Brücke gesetzt.
+Diese Vorlagen werden derzeit nur im weißen Charakter-Labor geprüft. Als kamerazugewandte Standees
+bleiben sie in jeder Drehansicht exakt die Referenzzeichnung. **Sie sind noch nicht ins Dorf eingebaut**;
+das geschieht erst nach der Charakterfreigabe. Frühere handgebaute 3D-Figuren sind nicht mehr Teil der Szene.
 
 ### Weißes Charakter-Labor
 
 Jede Figur lässt sich einzeln vor rein weißem Hintergrund prüfen – z. B. mit
-`/?lab=father-mustard-beanie&angle=45&zoom=1100`. Mit `angle=0…315` sind acht Rundum-Ansichten
-(vorn, 45°, seitlich, hinten …) möglich. Die Übersichtssheets in `artifacts/character-lab/final/`
-enthalten Kacheln für alle 14 Figuren und alle acht Blickwinkel; die jeweilige Einzelreferenz liegt
-als `character_references/<name>.png` daneben.
+`/?lab=father-mustard-beanie&angle=45&zoom=1100`. Die Standees sind kamerazugewandt und daher aus
+jedem Winkel als Frontansicht sichtbar. Die jeweilige Einzelreferenz liegt als
+`character_references/<name>.png` daneben.
 
 ## Technik
 
@@ -129,8 +117,7 @@ als `character_references/<name>.png` daneben.
   Uhrturm mit angebauter Kapelle, offener Oktogonal-Pavillon, gemauerte Bogenbrücke mit Kopfsteinpflaster, vereiste Teichfläche
   mit Glanzlichtern sowie weihnachtlich geschmückte Tannen
 * Weiche Winterbeleuchtung mit warmen Lichtpools auf Schnee und Eis, funkelndem Schneefall und Bokeh-Lichtern im Hintergrund
-* 13 handgebaute Low-Poly-Figuren aus der Charakter-Referenz (Großeltern, Eltern, Kinder, Baby) sowie ein schwarzer
-  Hund mit Rentiergeweih und roter Nase; die ganze Familie steht gemeinsam auf der verbreiterten Bogenbrücke
+* Charaktere werden derzeit separat im weißen Labor geprüft und sind noch nicht im Dorf eingebunden
 * Keine Hintergrundmusik oder Soundeffekte; Videos spielen mit ihrem Originalton. Über „Ton aus / Ton an“
   lässt sich der Ton pro Video umschalten. Blockiert ein mobiler Browser das automatische Abspielen mit Ton,
   läuft das Video stumm weiter und ein hervorgehobenes „Ton an“ schaltet den Ton per Fingertipp dazu.

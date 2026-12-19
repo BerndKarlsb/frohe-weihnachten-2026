@@ -4,7 +4,7 @@ import { OrthographicCamera } from '@react-three/drei'
 import * as THREE from 'three'
 import type { OrthographicCamera as ThreeOrthographicCamera } from 'three'
 import { useRef } from 'react'
-import { CharacterFigure } from './scene/Characters'
+import { ReferenceFigure } from './scene/ReferenceCharacters'
 
 function StudioCamera({ zoom }: { zoom: number }) {
   const camera = useRef<ThreeOrthographicCamera>(null)
@@ -48,7 +48,7 @@ export default function CharacterLab() {
         <directionalLight position={[0.1, 1.3, -2.4]} intensity={0.55} />
 
         <group position={[0, -0.4, 0]} rotation={[0, THREE.MathUtils.degToRad(angle), 0]}>
-          <CharacterFigure id={id} />
+          <ReferenceFigure id={id} height={0.8} />
         </group>
 
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.403, 0]} receiveShadow>
