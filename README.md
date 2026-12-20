@@ -94,21 +94,22 @@ Welches der 14 Geschenke das „echte“ ist, wird nicht vorab festgelegt: Das z
 
 ## Charaktere (in Prüfung, noch nicht im Dorf)
 
-Die handgebauten Low-Poly-Figuren wurden verworfen und aus dem Dorf entfernt. Unter `character_references/`
-liegt für jede Figur ein eigener, aus `character_reference.jpeg` ausgeschnittener Referenz-Crop.
-Aus diesen Einzelreferenzen wurden transparente, originale Zeichenvorlagen für 14 einzelne Charaktere
-erzeugt (`public/characters/art/`): Großeltern, Eltern, Jugendlicher, Mädchen, Jungen, Baby und Hund.
+Die früheren Figuren und Standee-Vorlagen wurden gelöscht. `src/scene/HumanKit.tsx` ist jetzt der einzige
+Charakteraufbau: ein modularer React-Three-Fiber-Baukasten mit `HumanBody`, `HumanArms`, `HumanHead`,
+`Beard`, `Glasses`, `BeanieFlat`, `BeaniePom`, `KidsHair`, `WomenHair`, `Scarf` und 13 Presets
+`char01`–`char13` (`CHARACTER_SHEET_HUMANS`, `HumanCharacter`, `HumanCastShowcase`). Die Figuren sind
+geschlossene 3D-Meshes, stehen mit dem Fußpunkt auf y = 0 und blicken nach +Z.
 
-Diese Vorlagen werden derzeit nur im weißen Charakter-Labor geprüft. Als kamerazugewandte Standees
-bleiben sie in jeder Drehansicht exakt die Referenzzeichnung. **Sie sind noch nicht ins Dorf eingebaut**;
-das geschieht erst nach der Charakterfreigabe. Frühere handgebaute 3D-Figuren sind nicht mehr Teil der Szene.
+Die Presets werden derzeit nur im weißen Charakter-Labor geprüft. **Sie sind noch nicht ins Dorf
+eingebaut**; das geschieht erst nach der Charakterfreigabe. Die Ausgangs-Referenzcrops liegen weiterhin
+unter `character_references/`. Der Hund ist nicht Teil des HumanKit-Pakets.
 
 ### Weißes Charakter-Labor
 
-Jede Figur lässt sich einzeln vor rein weißem Hintergrund prüfen – z. B. mit
-`/?lab=father-mustard-beanie&angle=45&zoom=1100`. Die Standees sind kamerazugewandt und daher aus
-jedem Winkel als Frontansicht sichtbar. Die jeweilige Einzelreferenz liegt als
-`character_references/<name>.png` daneben.
+Jedes Preset lässt sich einzeln vor rein weißem Hintergrund prüfen – z. B. mit
+`/?lab=char02&angle=45&zoom=1050`. Mit `angle=0…315` sind acht echte 3D-Ansichten möglich. Die
+Identifikatoren der bisherigen Figuren (z. B. `father-mustard-beanie`) werden im Labor auf die
+entsprechenden `char…`-Presets abgebildet.
 
 ## Technik
 

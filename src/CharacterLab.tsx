@@ -1,10 +1,30 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrthographicCamera } from '@react-three/drei'
 import * as THREE from 'three'
 import type { OrthographicCamera as ThreeOrthographicCamera } from 'three'
-import { useRef } from 'react'
-import { ReferenceFigure } from './scene/ReferenceCharacters'
+import { HumanCharacter, type CharacterPresetId } from './scene/HumanKit'
+
+const LAB_PRESETS: Record<string, CharacterPresetId> = {
+  'grandfather-slate-beard': 'char01',
+  'father-mustard-beanie': 'char02',
+  'grandmother-cream-scarf': 'char03',
+  'grandfather-blue-scarf': 'char04',
+  'blonde-mother': 'char05',
+  'green-beanie-young-man': 'char06',
+  'blonde-girl-gold-coat': 'char07',
+  'dark-haired-girl-amber-coat': 'char08',
+  'blue-hoodie-boy': 'char09',
+  'green-hoodie-boy': 'char10',
+  'orange-hoodie-boy': 'char11',
+  'gray-hoodie-boy': 'char12',
+  'pink-baby': 'char13',
+}
+
+function resolvePreset(id: string): CharacterPresetId {
+  if (/^char(0[1-9]|1[0-3])$/.test(id)) return id as CharacterPresetId
+  return LAB_PRESETS[id] ?? 'char01'
+}
 
 function StudioCamera({ zoom }: { zoom: number }) {
   const camera = useRef<ThreeOrthographicCamera>(null)
@@ -15,20 +35,22 @@ function StudioCamera({ zoom }: { zoom: number }) {
 }
 
 /**
- * A white-background test stage for one character at a time.
- * /?lab=father-mustard-beanie&angle=45 shows that figure from a chosen direction.
+ * White-background test stage for one HumanKit character at a time.
+ * /?lab=char01&angle=45 shows that preset from a chosen direction.
+ * Character IDs from the diorama, e.g. /?lab=father-mustard-beanie, also work.
  */
 export default function CharacterLab() {
   const q = new URLSearchParams(window.location.search)
-  const id = q.get('lab') ?? 'father-mustard-beanie'
+  const id = q.get('lab') ?? 'char01'
+  const preset = resolvePreset(id)
   const angle = Number(q.get('angle') ?? 0)
-  const zoom = Number(q.get('zoom') ?? 1100)
+  const zoom = Number(q.get('zoom') ?? 1050)
 
   useEffect(() => {
     document.body.style.background = '#ffffff'
-    document.title = `Charakter-Labor · ${id}`
+    document.title = `Charakter-Labor · ${preset}`
     return () => undefined
-  }, [id])
+  }, [preset])
 
   return (
     <div className="character-lab" style={{ position: 'fixed', inset: 0, background: '#ffffff' }}>
@@ -47,11 +69,11 @@ export default function CharacterLab() {
         <directionalLight position={[1.8, 0.9, 1.4]} intensity={0.62} color="#e9f1ff" />
         <directionalLight position={[0.1, 1.3, -2.4]} intensity={0.55} />
 
-        <group position={[0, -0.4, 0]} rotation={[0, THREE.MathUtils.degToRad(angle), 0]}>
-          <ReferenceFigure id={id} height={0.8} />
+        <group position={[0, -0.44, 0]} rotation={[0, THREE.MathUtils.degToRad(angle), 0]}>
+          <HumanCharacter preset={preset} />
         </group>
 
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.403, 0]} receiveShadow>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.443, 0]} receiveShadow>
           <circleGeometry args={[3, 80]} />
           <meshStandardMaterial color="#ffffff" roughness={1} />
         </mesh>
