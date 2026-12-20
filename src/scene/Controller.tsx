@@ -149,6 +149,10 @@ export function Controller() {
     const r = rig.current
     r.dist = THREE.MathUtils.damp(r.dist, targetDist, 2.5, dt)
     r.zoom = THREE.MathUtils.damp(r.zoom, runtime.zoom, 9, dt)
+    const opening = s.phase === 'OPENING_DECOY' || s.phase === 'OPENING_FINAL'
+    if (opening && !runtime.openingCameraReady && Math.abs(r.zoom - 1) < 0.012) {
+      runtime.openingCameraReady = true
+    }
     r.polar = THREE.MathUtils.damp(r.polar, targetPolar, 3, dt)
     r.off = THREE.MathUtils.damp(r.off, targetOff, 2.5, dt)
     cam.position.set(0, TARGET.y + r.dist * r.zoom * Math.cos(r.polar), r.dist * r.zoom * Math.sin(r.polar))

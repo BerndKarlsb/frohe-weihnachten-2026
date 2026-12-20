@@ -86,6 +86,9 @@ Für die echten Medien ist das nicht nötig.
    Das Dorf lässt sich nicht verschieben – der Drehpunkt bleibt in der Mitte. Der maximale Zoom kommt jetzt
    näher heran als zuvor. Sind nach 8 Sekunden keine unentdeckten Geschenke sichtbar, erscheint der Hinweis
    „↔ Dorf drehen“.
+   Nach dem Antippen eines Geschenks zoomt die Kamera zuerst auf die Gesamtansicht zurück, bevor die Box
+   zum Öffnen nach vorn fliegt. Nach „Weiter suchen“ kehrt sie wieder zum gespeicherten Zoom, Kippwinkel
+   und Drehwinkel zurück, aus dem das Geschenk geöffnet wurde.
 3. **Falsche Geschenke (1–16):** Foto/Video bildschirmfüllend im passenden Seitenverhältnis. Wo das Medium den
    Bildschirm nicht ausfüllt, bleibt das Dorf sichtbar; die Glas-Bedienleiste in der Optik der Startseite liegt
    darüber („Ups, falsches Geschenk aufgemacht. Aber dafür eine schöne Erinnerung von diesem Jahr gefunden.“ →

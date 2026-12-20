@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import type { GameConfig, Parent } from './config'
+import { runtime } from './runtime'
 
 export type Phase = 'LOADING' | 'LANDING' | 'INTRO' | 'SEARCHING' | 'OPENING_DECOY' | 'OPENING_FINAL'
 
@@ -56,6 +57,9 @@ export const useGame = create<GameState>((set, get) => ({
     if (s.phase !== 'SEARCHING' || !s.config || s.opened.includes(spot)) return
     const n = s.opened.length
     const final = n >= s.config.memories.length
+    runtime.viewBeforeOpening = { zoom: runtime.zoom, polar: runtime.polar, rotation: runtime.rotation }
+    runtime.zoom = 1
+    runtime.openingCameraReady = false
     set({
       phase: final ? 'OPENING_FINAL' : 'OPENING_DECOY',
       active: { spot, final, memoryIndex: n },
@@ -75,6 +79,15 @@ export const useGame = create<GameState>((set, get) => ({
   finishClose: () => {
     const s = get()
     if (!s.active) return
+    const saved = runtime.viewBeforeOpening
+    if (saved) {
+      runtime.zoom = saved.zoom
+      runtime.polar = saved.polar
+      runtime.rotation = saved.rotation
+      runtime.velocity = 0
+    }
+    runtime.viewBeforeOpening = null
+    runtime.openingCameraReady = true
     set({
       opened: [...s.opened, s.active.spot],
       active: null,
@@ -84,7 +97,10 @@ export const useGame = create<GameState>((set, get) => ({
     })
   },
 
-  reset: () =>
+  reset: () => {
+    runtime.viewBeforeOpening = null
+    runtime.openingCameraReady = true
+    runtime.velocity = 0
     set((s) => ({
       phase: 'LANDING',
       parent: null,
@@ -94,7 +110,8 @@ export const useGame = create<GameState>((set, get) => ({
       closing: false,
       swipeHint: false,
       resetNonce: s.resetNonce + 1,
-    })),
+    }))
+  },
 
   setSwipeHint: (swipeHint) => set({ swipeHint }),
 }))

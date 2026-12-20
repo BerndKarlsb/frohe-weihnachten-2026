@@ -104,6 +104,9 @@ export function FeaturedGift() {
       g.visible = false
       return
     }
+    // The click first saves the user's view and pulls the camera back to the
+    // full-village framing. Only then does the gift start its flight and pop.
+    if (!runtime.openingCameraReady) return
     const dt = Math.min(dtRaw, 0.05)
     s.t += dt
     // target in front of camera, lower-centre of the screen
