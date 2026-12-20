@@ -82,6 +82,7 @@ export function FeaturedGift() {
   useEffect(() => {
     if (closing && st.current.on && st.current.closeT < 0) {
       st.current.closeT = 0
+      if (group.current) group.current.visible = true
       fx.puff(st.current.pos, 44)
     }
   }, [closing])
@@ -95,6 +96,12 @@ export function FeaturedGift() {
       // stay (practically invisible) in the scene for a moment so its shaders are compiled up front
       if (warm.current < 45) warm.current++
       else g.visible = false
+      return
+    }
+    // Once the real memory/gift image is shown, the enlarged box would compete
+    // with the diorama behind it. Hide it until the user closes the overlay.
+    if (useGame.getState().revealed && s.closeT < 0) {
+      g.visible = false
       return
     }
     const dt = Math.min(dtRaw, 0.05)

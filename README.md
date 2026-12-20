@@ -1,8 +1,8 @@
 # 🎄 Weihnachtsdorf Geschenkesuche
 
 Interaktives 3D-Weihnachtsspiel (Three.js / React Three Fiber) für Mama und Papa.
-Ein verschneites Miniaturdorf dreht sich wie ein Plattenteller – in 14 identischen roten Geschenken
-sind 13 Erinnerungen (Fotos/Videos) und **ein** echtes Geschenk (Gutschein) versteckt.
+Ein verschneites Miniaturdorf dreht sich wie ein Plattenteller – in 17 identischen roten Geschenken
+sind 16 Erinnerungen (Fotos/Videos) und **ein** echtes Geschenk (Gutschein) versteckt.
 
 Die komplette App ist statisch und läuft auf GitHub Pages. Alle Texte sind auf Deutsch.
 
@@ -67,7 +67,7 @@ public/media/
    * `caption` ist optional (leer lassen oder weglassen = kein Text).
    * Die Reihenfolge in `memories` ist die Reihenfolge, in der die falschen Geschenke geöffnet werden.
 4. **Anzahl der Geschenke:** Es werden automatisch `memories.length + 1` Geschenke im Dorf versteckt.
-   Aktuell sind 13 Erinnerungen und damit **14 Geschenke** eingetragen (Maximum: 13 Erinnerungen + 1 Gutschein).
+   Aktuell sind 16 Erinnerungen und damit **17 Geschenke** eingetragen (Maximum: 16 Erinnerungen + 1 Gutschein).
 5. `git add . && git commit -m "Echte Geschenke" && git push` – nach ca. 1 Minute ist der Link aktualisiert.
 
 > Tipp: Öffne die Seite am Handy im Hochformat und spiele einmal komplett mit „Für Mama“ **und** „Für Papa“ durch.
@@ -86,12 +86,13 @@ Für die echten Medien ist das nicht nötig.
    Das Dorf lässt sich nicht verschieben – der Drehpunkt bleibt in der Mitte. Der maximale Zoom kommt jetzt
    näher heran als zuvor. Sind nach 8 Sekunden keine unentdeckten Geschenke sichtbar, erscheint der Hinweis
    „↔ Dorf drehen“.
-3. **Falsche Geschenke (1–13):** Foto/Video bildschirmfüllend im passenden Seitenverhältnis, mit der Bedienleiste
-   („Ups, falsches Geschenk aufgemacht. Aber dafür eine schöne Erinnerung von diesem Jahr gefunden.“ →
-   „Weiter suchen“) über dem Medium.
+3. **Falsche Geschenke (1–16):** Foto/Video bildschirmfüllend im passenden Seitenverhältnis. Wo das Medium den
+   Bildschirm nicht ausfüllt, bleibt das Dorf sichtbar; die Glas-Bedienleiste in der Optik der Startseite liegt
+   darüber („Ups, falsches Geschenk aufgemacht. Aber dafür eine schöne Erinnerung von diesem Jahr gefunden.“ →
+   „Weiter suchen“). Alle Texte verwenden die eingebettete Weihnachtsschrift „Dancing Script“.
 4. **Das letzte Geschenk:** Der persönliche Gutschein mit Feuerwerk, „Gutschein speichern“ und „Nochmal von vorne“.
 
-Welches der 14 Geschenke das „echte“ ist, wird nicht vorab festgelegt: Das zuletzt geöffnete Geschenk ist immer das echte.
+Welches der 17 Geschenke das „echte“ ist, wird nicht vorab festgelegt: Das zuletzt geöffnete Geschenk ist immer das echte.
 
 ## Charaktere im Dorf
 
@@ -129,6 +130,8 @@ entsprechenden `char…`-Presets abgebildet.
 * Weiche Winterbeleuchtung mit warmen Lichtpools auf Schnee und Eis, funkelndem Schneefall und Bokeh-Lichtern im Hintergrund
 * Die 13 HumanKit-Charaktere laufen animiert auf zwei Rundwegen durchs Dorf; der weiße Charakter-Labor
   bleibt zum Einzelprüfen der Presets erhalten
+* Die gesamte Oberfläche nutzt die lokal eingebundene Schrift Dancing Script; der geöffnete Vordergrundkasten
+  verschwindet, sobald die Erinnerung erscheint, damit das Dorf hinter dem Medium sichtbar bleibt
 * Keine Hintergrundmusik oder Soundeffekte; Videos spielen mit ihrem Originalton. Über „Ton aus / Ton an“
   lässt sich der Ton pro Video umschalten. Blockiert ein mobiler Browser das automatische Abspielen mit Ton,
   läuft das Video stumm weiter und ein hervorgehobenes „Ton an“ schaltet den Ton per Fingertipp dazu.

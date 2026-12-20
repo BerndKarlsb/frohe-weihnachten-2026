@@ -61,4 +61,7 @@ export const SPOTS: Spot[] = [
   sp(1.32, 4.05, -0.5), // front clearing, between the path and the right-hand pine
   sp(4.42, -0.15, 0.8), // right-hand rim, beyond the fence
   sp(-4.32, -0.72, 1.0), // snowy bank to the left of the pond
+  sp(-2.3, -4.0, 0.72), // back rim, behind the fenced pines
+  sp(-4.4, 1.45, -0.55), // left border, beside the gazebo
+  sp(1.1, -4.5, 1.1), // back clearing, between the pine and the clock tower
 ]

@@ -300,8 +300,6 @@ export default function App() {
     void loadConfig().then(setConfig)
   }, [setConfig])
 
-  const opening = phase === 'OPENING_DECOY' || phase === 'OPENING_FINAL'
-
   return (
     <div className="phone">
       {config && (
@@ -309,7 +307,6 @@ export default function App() {
           <Scene />
         </Suspense>
       )}
-      <div className={`layer vignette ${opening ? 'on' : ''}`} />
       <div className={`swipe glass ${swipe ? 'on' : ''}`}>↔ Dorf drehen</div>
       <Landing />
       <ControlIntro />
