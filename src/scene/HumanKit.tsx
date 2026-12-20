@@ -290,6 +290,41 @@ function buildClosedLoft(rings: THREE.Vector3[][]): THREE.BufferGeometry {
  */
 export function evalUnitBodyRadius(t: number): number {
   if (t <= 0 || t >= 1) return 0;
+  // The original profile tapers to a point immediately below the collar. That
+  // leaves the scarf coil and sleeve tops floating. Only the upper torso is
+  // reshaped here: keep the lower/mid coat unchanged, then carry a fuller,
+  // rounded shoulder line up beneath the scarf and the sleeve caps.
+  if (t > 0.65) {
+    const shoulderProfile: Array<[number, number]> = [
+      [0.65, 0.9318],
+      [0.7, 0.908],
+      [0.75, 0.872],
+      [0.794, 0.828],
+      [0.82, 0.8],
+      [0.85, 0.765],
+      [0.875, 0.725],
+      [0.895, 0.68],
+      [0.91, 0.645],
+      [0.925, 0.635],
+      [0.94, 0.635],
+      [0.95, 0.635],
+      [0.956, 0.635],
+      [0.964, 0.55],
+      [0.972, 0.495],
+      [0.98, 0.45],
+      [0.987, 0.415],
+      [0.993, 0.34],
+      [0.997, 0.23],
+      [1, 0],
+    ];
+    for (let i = 1; i < shoulderProfile.length; i++) {
+      const [t1, r1] = shoulderProfile[i];
+      if (t <= t1) {
+        const [t0, r0] = shoulderProfile[i - 1];
+        return r0 + ((r1 - r0) * (t - t0)) / (t1 - t0);
+      }
+    }
+  }
   const s = Math.sin(Math.PI * Math.pow(t, 1.06));
   return Math.pow(Math.max(0, s), 0.78);
 }
@@ -337,12 +372,16 @@ let cachedUnitBodyGeo: THREE.BufferGeometry | null = null;
 function getUnitBodyGeometry(): THREE.BufferGeometry {
   if (cachedUnitBodyGeo) return cachedUnitBodyGeo;
   const latSteps = 10;
-  const points: THREE.Vector2[] = [];
+  const ts: number[] = [];
+  // Preserve the existing lower/mid rings exactly; add rings only around the
+  // reshaped shoulders so their new round silhouette is actually resolved.
   for (let k = 0; k <= latSteps; k++) {
     const theta = (k / latSteps) * Math.PI;
     const t = 0.5 * (1 - Math.cos(theta));
-    points.push(new THREE.Vector2(evalUnitBodyRadius(t), t));
+    if (t <= 0.655) ts.push(t);
   }
+  ts.push(0.7, 0.75, 0.794, 0.82, 0.85, 0.875, 0.895, 0.91, 0.925, 0.94, 0.95, 0.956, 0.964, 0.972, 0.98, 0.987, 0.993, 0.997, 1);
+  const points = ts.map((t) => new THREE.Vector2(evalUnitBodyRadius(t), t));
   const geom = new THREE.LatheGeometry(points, 16);
   geom.computeVertexNormals();
   cachedUnitBodyGeo = geom;
