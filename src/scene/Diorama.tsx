@@ -16,13 +16,9 @@ const SLEIGH_X = -0.64
 const SLEIGH_Z = 4.06
 const SLEIGH_ROTATION = -1.73
 const SLEIGH_SCALE = 1.25
-const DOG_AHEAD = 1.08
-// A little to the right of dead-centre so he clears the small pine in front.
-const DOG_SIDE = 0.4
-const DOG_X =
-  SLEIGH_X + Math.sin(SLEIGH_ROTATION) * DOG_AHEAD + Math.cos(SLEIGH_ROTATION) * DOG_SIDE
-const DOG_Z =
-  SLEIGH_Z + Math.cos(SLEIGH_ROTATION) * DOG_AHEAD - Math.sin(SLEIGH_ROTATION) * DOG_SIDE
+const DOG_AHEAD = 1.15
+const DOG_X = SLEIGH_X + Math.sin(SLEIGH_ROTATION) * DOG_AHEAD
+const DOG_Z = SLEIGH_Z + Math.cos(SLEIGH_ROTATION) * DOG_AHEAD
 
 const LAMPS: [number, number][] = [
   [1.1, 1.75],

@@ -83,8 +83,10 @@ Für die echten Medien ist das nicht nötig.
    die drei Gesten: Dorf drehen, zoomen und die Kamera kippen.
 2. **Suchen:** Dorf waagerecht mit dem Finger drehen, senkrecht ziehen zum Kippen der Kamera (bis unter die Dächer),
    mit zwei Fingern (bzw. Mausrad) zoomen, Geschenke antippen.
-   Das Dorf lässt sich nicht verschieben – der Drehpunkt bleibt immer in der Mitte. Sind nach 8 Sekunden keine
-   unentdeckten Geschenke sichtbar, erscheint der Hinweis „↔ Dorf drehen“.
+   Das Dorf lässt sich nicht verschieben. Beim Hineinzoomen wandert der Dreh- und Zoompunkt weich zum unteren
+   Drittel der Bildhöhe; beim Herauszoomen kehrt er in die Mitte zurück. Der maximale Zoom kommt jetzt näher
+   heran als zuvor. Sind nach 8 Sekunden keine unentdeckten Geschenke sichtbar, erscheint der Hinweis
+   „↔ Dorf drehen“.
 3. **Falsche Geschenke (1–13):** Foto/Video bildschirmfüllend im passenden Seitenverhältnis, mit der Bedienleiste
    („Ups, falsches Geschenk aufgemacht. Aber dafür eine schöne Erinnerung von diesem Jahr gefunden.“ →
    „Weiter suchen“) über dem Medium.
@@ -108,9 +110,9 @@ Blick, schweben leicht über dem Untergrund, wippen auf und ab und neigen sich b
 Brücke folgen sie der erhöhten Decksfläche und passen sich am Brückenende weich der Schneehöhe an.
 Die Ausgangs-Referenzcrops liegen weiterhin unter `character_references/`.
 
-Der Rentierhund (`ReindeerDog`) steht still, mit Blick in Fahrtrichtung, rechts vor dem Schlitten.
-Er ist kein HumanKit-Preset und läuft nicht mit den animierten Figuren. Im Labor lässt er sich mit
-`/?lab=dog&angle=0&zoom=1000` ansehen.
+Der Rentierhund (`ReindeerDog`) steht still, mittig vor dem Schlitten, mit Blick in Fahrtrichtung. Seine
+rote Nase leuchtet. Er ist kein HumanKit-Preset und läuft nicht mit den animierten Figuren. Im Labor
+lässt er sich mit `/?lab=dog&angle=0&zoom=1000` ansehen.
 
 ### Weißes Charakter-Labor
 

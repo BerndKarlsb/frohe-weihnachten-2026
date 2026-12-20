@@ -8,11 +8,14 @@ import { runtime } from '../runtime'
 const POLAR_MIN = Math.PI / 4.6
 const POLAR_MAX = Math.PI / 2.45
 const TAP_SLOP = 10
-const ZOOM_MIN = 0.5 // closer
+const ZOOM_MIN = 0.4 // closer
 const ZOOM_MAX = 1.15 // slightly farther than the default framing
 const IDLE_HINT_SECONDS = 8
 const BASE_ASPECT = 9 / 16
 const TARGET = new THREE.Vector3(0, 1.0, 0)
+// At full zoom-in the turntable / zoom centre sits two-thirds down the screen
+// (the centre of the lower third band). At the default framing it stays centred.
+const ZOOM_FOCUS_OFFSET = -1 / 6
 
 const idle = { t: 0 }
 const raycaster = new THREE.Raycaster()
@@ -145,12 +148,13 @@ export function Controller() {
     if (landing) runtime.zoom = 1
     const targetDist = (landing ? 29.4 : 27.9) * fit
     const targetPolar = landing ? 0.98 : runtime.polar
-    const targetOff = landing ? 0.1 : 0.02
     const r = rig.current
     r.dist = THREE.MathUtils.damp(r.dist, targetDist, 2.5, dt)
     r.zoom = THREE.MathUtils.damp(r.zoom, runtime.zoom, 9, dt)
     r.polar = THREE.MathUtils.damp(r.polar, targetPolar, 3, dt)
-    r.off = THREE.MathUtils.damp(r.off, targetOff, 2.5, dt)
+    const zoomIn = landing ? 0 : THREE.MathUtils.clamp((1 - r.zoom) / (1 - ZOOM_MIN), 0, 1)
+    const targetOff = landing ? 0.1 : 0.02 + (ZOOM_FOCUS_OFFSET - 0.02) * zoomIn
+    r.off = THREE.MathUtils.damp(r.off, targetOff, 6, dt)
     cam.position.set(0, TARGET.y + r.dist * r.zoom * Math.cos(r.polar), r.dist * r.zoom * Math.sin(r.polar))
     cam.lookAt(TARGET)
     cam.setViewOffset(size.width, size.height, 0, r.off * size.height, size.width, size.height)

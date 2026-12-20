@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import type { ThreeElements } from '@react-three/fiber';
+import { glowTex } from './materials';
 
 export const DOG_DEFAULT_COLORS = {
   coat: '#222528',
@@ -573,11 +574,26 @@ export function ReindeerDog({
           <mesh geometry={geos.nose} castShadow receiveShadow>
             <meshStandardMaterial
               color={resolvedNose}
+              emissive={hasRedNose ? resolvedNose : '#000000'}
+              emissiveIntensity={hasRedNose ? 2.4 : 0}
               roughness={0.45}
               metalness={0.05}
               flatShading
             />
           </mesh>
+          {hasRedNose && (
+            <sprite position={[0, 0.326 - NECK_PIVOT[1], 0.328 - NECK_PIVOT[2]]} scale={[0.24, 0.24, 0.24]}>
+              <spriteMaterial
+                map={glowTex}
+                color="#ff2030"
+                transparent
+                opacity={0.92}
+                depthWrite={false}
+                blending={THREE.AdditiveBlending}
+                toneMapped={false}
+              />
+            </sprite>
+          )}
 
           {hasAntlers && (
             <group name="accessory-reindeer-antlers">
