@@ -1463,7 +1463,7 @@ export const CHARACTER_SHEET_HUMANS = {
     hairType: 'none',
     hasGlasses: false,
     hasScarf: true,
-    scarfColor: '#616b70',
+    scarfColor: '#515a5e',
   },
   /** Top Row 2: Bearded man with glasses & pom-pom beanie in ochre coat */
   char02: {
@@ -1477,7 +1477,7 @@ export const CHARACTER_SHEET_HUMANS = {
     glassesColor: '#2c221b',
     hairType: 'none',
     hasScarf: true,
-    scarfColor: '#a66f32',
+    scarfColor: '#8b5d2a',
   },
   /** Top Row 3: Shorter woman with shoulder-length grey hair & cream scarf */
   char03: {
@@ -1499,7 +1499,7 @@ export const CHARACTER_SHEET_HUMANS = {
     glassesColor: '#473629',
     hairType: 'none',
     hasScarf: true,
-    scarfColor: '#255266',
+    scarfColor: '#1f4556',
   },
   /** Top Row 5: Blonde woman in golden-ochre coat & flat beanie */
   char05: {
@@ -1510,7 +1510,7 @@ export const CHARACTER_SHEET_HUMANS = {
     hairType: 'women',
     hairColor: '#dfc184',
     hasScarf: true,
-    scarfColor: '#b88035',
+    scarfColor: '#9b6c2d',
   },
   /** Top Row 6: Taller, slimmer green coat character with flat green beanie */
   char06: {
@@ -1520,7 +1520,7 @@ export const CHARACTER_SHEET_HUMANS = {
     beanieColor: '#679471',
     hairType: 'none',
     hasScarf: true,
-    scarfColor: '#4b7354',
+    scarfColor: '#3f6147',
   },
   /** Bottom Row 1: Brown-haired woman in warm yellow-gold coat & flat beanie */
   char07: {
@@ -1529,9 +1529,9 @@ export const CHARACTER_SHEET_HUMANS = {
     beanieType: 'flat',
     beanieColor: '#e3ae56',
     hairType: 'women',
-    hairColor: '#5c3c28',
+    hairColor: '#805b3e',
     hasScarf: true,
-    scarfColor: '#c28b37',
+    scarfColor: '#a3752e',
   },
   /** Bottom Row 2: Black-haired woman in rich amber coat & flat beanie */
   char08: {
@@ -1542,7 +1542,7 @@ export const CHARACTER_SHEET_HUMANS = {
     hairType: 'women',
     hairColor: '#23201e',
     hasScarf: true,
-    scarfColor: '#ad6f27',
+    scarfColor: '#915d21',
   },
   /** Bottom Row 3: Tallest boy in teal-blue coat, flat beanie & dark brown bangs */
   char09: {
@@ -1553,7 +1553,7 @@ export const CHARACTER_SHEET_HUMANS = {
     hairType: 'kids',
     hairColor: '#3b2a20',
     hasScarf: true,
-    scarfColor: '#245064',
+    scarfColor: '#1e4354',
   },
   /** Bottom Row 4: Second boy in sage-green coat, flat beanie & blonde bangs */
   char10: {
@@ -1564,7 +1564,7 @@ export const CHARACTER_SHEET_HUMANS = {
     hairType: 'kids',
     hairColor: '#dfc07e',
     hasScarf: true,
-    scarfColor: '#497052',
+    scarfColor: '#3d5e45',
   },
   /** Bottom Row 5: Third boy in rust-orange coat, flat tan-orange beanie & blonde bangs */
   char11: {
@@ -1575,7 +1575,7 @@ export const CHARACTER_SHEET_HUMANS = {
     hairType: 'kids',
     hairColor: '#dfc07e',
     hasScarf: true,
-    scarfColor: '#9b4a22',
+    scarfColor: '#823e1d',
   },
   /** Bottom Row 6: Fourth boy in slate-blue coat, flat slate beanie & black bangs */
   char12: {
@@ -1586,7 +1586,7 @@ export const CHARACTER_SHEET_HUMANS = {
     hairType: 'kids',
     hairColor: '#242220',
     hasScarf: true,
-    scarfColor: '#465766',
+    scarfColor: '#3b4956',
   },
   /** Bottom Row 7: Hairless toddler girl in pink coat & pink pom-pom beanie */
   char13: {
@@ -1596,7 +1596,7 @@ export const CHARACTER_SHEET_HUMANS = {
     beanieColor: '#e48aa2',
     hairType: 'none',
     hasScarf: true,
-    scarfColor: '#c46880',
+    scarfColor: '#a5576c',
   },
 } as const satisfies Record<string, HumanCharacterConfig>;
 
