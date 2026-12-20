@@ -92,7 +92,7 @@ Für die echten Medien ist das nicht nötig.
 
 Welches der 14 Geschenke das „echte“ ist, wird nicht vorab festgelegt: Das zuletzt geöffnete Geschenk ist immer das echte.
 
-## Charaktere (in Prüfung, noch nicht im Dorf)
+## Charaktere im Dorf
 
 Die früheren Figuren und Standee-Vorlagen wurden gelöscht. `src/scene/HumanKit.tsx` ist jetzt der einzige
 Charakteraufbau: ein modularer React-Three-Fiber-Baukasten mit `HumanBody`, `HumanArms`, `HumanHead`,
@@ -100,9 +100,14 @@ Charakteraufbau: ein modularer React-Three-Fiber-Baukasten mit `HumanBody`, `Hum
 `char01`–`char13` (`CHARACTER_SHEET_HUMANS`, `HumanCharacter`, `HumanCastShowcase`). Die Figuren sind
 geschlossene 3D-Meshes, stehen mit dem Fußpunkt auf y = 0 und blicken nach +Z.
 
-Die Presets werden derzeit nur im weißen Charakter-Labor geprüft. **Sie sind noch nicht ins Dorf
-eingebaut**; das geschieht erst nach der Charakterfreigabe. Die Ausgangs-Referenzcrops liegen weiterhin
-unter `character_references/`. Der Hund ist nicht Teil des HumanKit-Pakets.
+Die 13 Presets sind im Dorf aktiv (`src/scene/VillageCharacters.tsx`). Acht Erwachsene wandern in
+gleichmäßigem Abstand entlang der blauen Route (über die Brücke und um den Weihnachtsbaum), die fünf
+Kinder entlang der orangen Route im vorderen Dorfplatz. Die Routen stammen aus der vom Nutzer
+markierten Draufsicht (`characterRoutes.ts`). Die Figuren folgen der Rundstrecke mit ausgerichtetem
+Blick, schweben leicht über dem Untergrund, wippen auf und ab und neigen sich beim Gehen. Auf der
+Brücke folgen sie der erhöhten Decksfläche und passen sich am Brückenende weich der Schneehöhe an.
+Die Ausgangs-Referenzcrops liegen weiterhin unter `character_references/`. Der Hund ist nicht Teil
+des HumanKit-Pakets.
 
 ### Weißes Charakter-Labor
 
@@ -118,7 +123,8 @@ entsprechenden `char…`-Presets abgebildet.
   Uhrturm mit angebauter Kapelle, offener Oktogonal-Pavillon, gemauerte Bogenbrücke mit Kopfsteinpflaster, vereiste Teichfläche
   mit Glanzlichtern sowie weihnachtlich geschmückte Tannen
 * Weiche Winterbeleuchtung mit warmen Lichtpools auf Schnee und Eis, funkelndem Schneefall und Bokeh-Lichtern im Hintergrund
-* Charaktere werden derzeit separat im weißen Labor geprüft und sind noch nicht im Dorf eingebunden
+* Die 13 HumanKit-Charaktere laufen animiert auf zwei Rundwegen durchs Dorf; der weiße Charakter-Labor
+  bleibt zum Einzelprüfen der Presets erhalten
 * Keine Hintergrundmusik oder Soundeffekte; Videos spielen mit ihrem Originalton. Über „Ton aus / Ton an“
   lässt sich der Ton pro Video umschalten. Blockiert ein mobiler Browser das automatische Abspielen mit Ton,
   läuft das Video stumm weiter und ein hervorgehobenes „Ton an“ schaltet den Ton per Fingertipp dazu.

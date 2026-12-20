@@ -9,6 +9,7 @@ import { Bakery, ClockTower, Gazebo } from './Buildings'
 import { Bench, ChristmasTree, Fence, Lamp, Pine, Sleigh } from './Props'
 import { M, glowTex, poolTex } from './materials'
 import { SPOTS, faceCenter, snowHeight } from './world'
+import { VillageCharacters } from './VillageCharacters'
 
 const LAMPS: [number, number][] = [
   [1.1, 1.75],
@@ -181,6 +182,8 @@ export function Diorama({ boxCount }: { boxCount: number }) {
       <GlowPool {...pool(2.7, 1.5, faceCenter(2.7, 1.5), -0.2, 1.9, 1.1)} sx={3.4} sz={2.2} opacity={0.55} />
       <GlowPool {...pool(2.4, -2.1, faceCenter(2.4, -2.1), 0, 1.3, 1.0)} sx={2.2} sz={2.2} opacity={0.5} />
       <GlowPool {...pool(-2.5, 1.7, faceCenter(-2.5, 1.7), 0, 0.5, 1.1)} sx={3.4} sz={3.4} opacity={0.4} />
+
+      <VillageCharacters />
 
       {idx.map((i) => (
         <Gift key={i} index={i} />
