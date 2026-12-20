@@ -10,6 +10,19 @@ import { Bench, ChristmasTree, Fence, Lamp, Pine, Sleigh } from './Props'
 import { M, glowTex, poolTex } from './materials'
 import { SPOTS, faceCenter, snowHeight } from './world'
 import { VillageCharacters } from './VillageCharacters'
+import { ReindeerDog } from './ReindeerDog'
+
+const SLEIGH_X = -0.64
+const SLEIGH_Z = 4.06
+const SLEIGH_ROTATION = -1.73
+const SLEIGH_SCALE = 1.25
+const DOG_AHEAD = 1.08
+// A little to the right of dead-centre so he clears the small pine in front.
+const DOG_SIDE = 0.4
+const DOG_X =
+  SLEIGH_X + Math.sin(SLEIGH_ROTATION) * DOG_AHEAD + Math.cos(SLEIGH_ROTATION) * DOG_SIDE
+const DOG_Z =
+  SLEIGH_Z + Math.cos(SLEIGH_ROTATION) * DOG_AHEAD - Math.sin(SLEIGH_ROTATION) * DOG_SIDE
 
 const LAMPS: [number, number][] = [
   [1.1, 1.75],
@@ -147,7 +160,11 @@ export function Diorama({ boxCount }: { boxCount: number }) {
       <ClockTower position={at(2.4, -2.1)} rotation={faceCenter(2.4, -2.1)} />
       <Bakery position={at(2.7, 1.5)} rotation={faceCenter(2.7, 1.5)} />
       <Gazebo position={[-2.5, snowHeight(-2.5, 1.7) - 0.02, 1.7]} rotation={faceCenter(-2.5, 1.7)} />
-      <Sleigh position={at(-0.64, 4.06)} rotation={-1.73} scale={1.25} />
+      <Sleigh position={at(SLEIGH_X, SLEIGH_Z)} rotation={SLEIGH_ROTATION} scale={SLEIGH_SCALE} />
+      {/* Reindeer dog waiting just ahead of the sleigh, facing the same way. */}
+      <group position={[DOG_X, snowHeight(DOG_X, DOG_Z) + 0.005, DOG_Z]} rotation={[0, SLEIGH_ROTATION, 0]}>
+        <ReindeerDog />
+      </group>
 
       <Pine position={at(-3.4, 2.7)} scale={0.95} seed={1} />
       <Pine position={at(-2.9, 3.25)} scale={0.7} seed={9} />

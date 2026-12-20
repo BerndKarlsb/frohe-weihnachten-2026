@@ -4,6 +4,7 @@ import { OrthographicCamera } from '@react-three/drei'
 import * as THREE from 'three'
 import type { OrthographicCamera as ThreeOrthographicCamera } from 'three'
 import { HumanCharacter, type CharacterPresetId } from './scene/HumanKit'
+import { ReindeerDog } from './scene/ReindeerDog'
 
 const LAB_PRESETS: Record<string, CharacterPresetId> = {
   'grandfather-slate-beard': 'char01',
@@ -43,14 +44,15 @@ export default function CharacterLab() {
   const q = new URLSearchParams(window.location.search)
   const id = q.get('lab') ?? 'char01'
   const preset = resolvePreset(id)
+  const isDog = id === 'dog' || id === 'antler-dog' || id === 'reindeer-dog'
   const angle = Number(q.get('angle') ?? 0)
   const zoom = Number(q.get('zoom') ?? 1050)
 
   useEffect(() => {
     document.body.style.background = '#ffffff'
-    document.title = `Charakter-Labor · ${preset}`
+    document.title = `Charakter-Labor · ${isDog ? 'reindeer-dog' : preset}`
     return () => undefined
-  }, [preset])
+  }, [isDog, preset])
 
   return (
     <div className="character-lab" style={{ position: 'fixed', inset: 0, background: '#ffffff' }}>
@@ -69,8 +71,8 @@ export default function CharacterLab() {
         <directionalLight position={[1.8, 0.9, 1.4]} intensity={0.62} color="#e9f1ff" />
         <directionalLight position={[0.1, 1.3, -2.4]} intensity={0.55} />
 
-        <group position={[0, -0.44, 0]} rotation={[0, THREE.MathUtils.degToRad(angle), 0]}>
-          <HumanCharacter preset={preset} />
+        <group position={[0, isDog ? -0.36 : -0.44, 0]} rotation={[0, THREE.MathUtils.degToRad(angle), 0]}>
+          {isDog ? <ReindeerDog /> : <HumanCharacter preset={preset} />}
         </group>
 
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.443, 0]} receiveShadow>

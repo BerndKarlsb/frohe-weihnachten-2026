@@ -106,8 +106,11 @@ Kinder entlang der orangen Route im vorderen Dorfplatz. Die Routen stammen aus d
 markierten Draufsicht (`characterRoutes.ts`). Die Figuren folgen der Rundstrecke mit ausgerichtetem
 Blick, schweben leicht über dem Untergrund, wippen auf und ab und neigen sich beim Gehen. Auf der
 Brücke folgen sie der erhöhten Decksfläche und passen sich am Brückenende weich der Schneehöhe an.
-Die Ausgangs-Referenzcrops liegen weiterhin unter `character_references/`. Der Hund ist nicht Teil
-des HumanKit-Pakets.
+Die Ausgangs-Referenzcrops liegen weiterhin unter `character_references/`.
+
+Der Rentierhund (`ReindeerDog`) steht still, mit Blick in Fahrtrichtung, rechts vor dem Schlitten.
+Er ist kein HumanKit-Preset und läuft nicht mit den animierten Figuren. Im Labor lässt er sich mit
+`/?lab=dog&angle=0&zoom=1000` ansehen.
 
 ### Weißes Charakter-Labor
 

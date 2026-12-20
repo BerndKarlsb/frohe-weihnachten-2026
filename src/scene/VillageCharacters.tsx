@@ -9,8 +9,8 @@ import { snowHeight } from './world'
 const ADULTS: CharacterPresetId[] = ['char01', 'char02', 'char03', 'char04', 'char05', 'char06', 'char07', 'char08']
 const KIDS: CharacterPresetId[] = ['char09', 'char10', 'char11', 'char12', 'char13']
 
-const ADULT_SPEED = 0.3
-const KID_SPEED = 0.23
+const ADULT_SPEED = 0.15
+const KID_SPEED = 0.115
 
 // Chosen for a pleasing spread around each loop and to reduce close passes on
 // the loops' narrow return sections. All members of a group travel at the same
