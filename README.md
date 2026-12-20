@@ -83,9 +83,8 @@ Für die echten Medien ist das nicht nötig.
    die drei Gesten: Dorf drehen, zoomen und die Kamera kippen.
 2. **Suchen:** Dorf waagerecht mit dem Finger drehen, senkrecht ziehen zum Kippen der Kamera (bis unter die Dächer),
    mit zwei Fingern (bzw. Mausrad) zoomen, Geschenke antippen.
-   Das Dorf lässt sich nicht verschieben. Beim Hineinzoomen wandert der Dreh- und Zoompunkt weich zum unteren
-   Drittel der Bildhöhe; beim Herauszoomen kehrt er in die Mitte zurück. Der maximale Zoom kommt jetzt näher
-   heran als zuvor. Sind nach 8 Sekunden keine unentdeckten Geschenke sichtbar, erscheint der Hinweis
+   Das Dorf lässt sich nicht verschieben – der Drehpunkt bleibt in der Mitte. Der maximale Zoom kommt jetzt
+   näher heran als zuvor. Sind nach 8 Sekunden keine unentdeckten Geschenke sichtbar, erscheint der Hinweis
    „↔ Dorf drehen“.
 3. **Falsche Geschenke (1–13):** Foto/Video bildschirmfüllend im passenden Seitenverhältnis, mit der Bedienleiste
    („Ups, falsches Geschenk aufgemacht. Aber dafür eine schöne Erinnerung von diesem Jahr gefunden.“ →
