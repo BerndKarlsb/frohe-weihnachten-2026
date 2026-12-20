@@ -8,7 +8,7 @@ import { runtime } from '../runtime'
 const POLAR_MIN = Math.PI / 4.6
 const POLAR_MAX = Math.PI / 2.45
 const TAP_SLOP = 10
-const ZOOM_MIN = 0.4 // closer
+const ZOOM_MIN = 0.3 // closer
 const ZOOM_MAX = 1.15 // slightly farther than the default framing
 const IDLE_HINT_SECONDS = 8
 const BASE_ASPECT = 9 / 16
