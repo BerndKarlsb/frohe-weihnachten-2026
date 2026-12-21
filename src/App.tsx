@@ -64,6 +64,43 @@ function Landing() {
   )
 }
 
+function ScreenshotButton() {
+  const phase = useGame((s) => s.phase)
+  const [saved, setSaved] = useState(false)
+
+  useEffect(() => {
+    if (!saved) return
+    const timer = window.setTimeout(() => setSaved(false), 1800)
+    return () => window.clearTimeout(timer)
+  }, [saved])
+
+  const takeScreenshot = () => {
+    const canvas = document.querySelector<HTMLCanvasElement>('.phone canvas')
+    if (!canvas) return
+    canvas.toBlob((blob) => {
+      if (!blob) return
+      const now = new Date()
+      const pad = (n: number) => String(n).padStart(2, '0')
+      const filename = `Weihnachtsdorf_${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}.png`
+      const url = URL.createObjectURL(blob)
+      void saveImage(url, filename).finally(() => window.setTimeout(() => URL.revokeObjectURL(url), 10000))
+      setSaved(true)
+    }, 'image/png')
+  }
+
+  return (
+    <button
+      type="button"
+      className={`snapshot glass ${phase === 'SEARCHING' ? '' : 'hidden'}`}
+      onClick={takeScreenshot}
+      aria-label="Bildschirmfoto der aktuellen Dorfansicht speichern"
+      aria-live="polite"
+    >
+      {saved ? '✓ Gespeichert' : '📷 Bildschirmfoto'}
+    </button>
+  )
+}
+
 const INTRO_MS = 3200
 
 function ControlIntro() {
@@ -308,6 +345,7 @@ export default function App() {
         </Suspense>
       )}
       <div className={`swipe glass ${swipe ? 'on' : ''}`}>↔ Dorf drehen</div>
+      <ScreenshotButton />
       <Landing />
       <ControlIntro />
       <DecoyOverlay />

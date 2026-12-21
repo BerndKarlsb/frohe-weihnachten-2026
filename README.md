@@ -83,6 +83,8 @@ Für die echten Medien ist das nicht nötig.
    die drei Gesten: Dorf drehen, zoomen und die Kamera kippen.
 2. **Suchen:** Dorf waagerecht mit dem Finger drehen, senkrecht ziehen zum Kippen der Kamera (bis unter die Dächer),
    mit zwei Fingern (bzw. Mausrad) zoomen, Geschenke antippen.
+   Oben rechts speichert **„Bildschirmfoto“** die aktuelle Dorfansicht als PNG – mit genau dem Zoom, Kipp- und
+   Drehwinkel sowie den Charakterpositionen des Augenblicks. Der Button selbst ist nicht Teil des Bildes.
    Das Dorf lässt sich nicht verschieben – der Drehpunkt bleibt in der Mitte. Der maximale Zoom kommt jetzt
    näher heran als zuvor. Sind nach 8 Sekunden keine unentdeckten Geschenke sichtbar, erscheint der Hinweis
    „↔ Dorf drehen“.

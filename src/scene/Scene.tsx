@@ -19,7 +19,7 @@ export default function Scene() {
       dpr={[1, 2]}
       shadows="percentage"
       camera={{ fov: 40, near: 1, far: 220, position: [0, 20, 22] }}
-      gl={{ antialias: false, toneMapping: THREE.NoToneMapping, powerPreference: 'high-performance' }}
+      gl={{ antialias: false, toneMapping: THREE.NoToneMapping, powerPreference: 'high-performance', preserveDrawingBuffer: true }}
       style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
     >
       <Background />

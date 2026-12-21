@@ -526,6 +526,38 @@ body,
   opacity: 1;
   animation: swipe 1.6s ease-in-out infinite;
 }
+
+/* ---------- in-game screenshot ---------- */
+.snapshot {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: 14px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.62em 0.95em;
+  border-radius: 999px;
+  color: #fff3d6;
+  font: inherit;
+  font-weight: 700;
+  font-size: clamp(16px, 1.9dvh, 20px);
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.15s ease, visibility 0.25s;
+}
+.snapshot:active {
+  transform: scale(0.96);
+}
+.snapshot.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 @keyframes swipe {
   0%,
   100% {
