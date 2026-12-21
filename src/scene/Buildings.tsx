@@ -509,14 +509,15 @@ export function Bakery({ position, rotation }: { position: V3; rotation: number 
         <boxGeometry args={[2.2, 0.3, 1.64]} />
       </mesh>
       <mesh position={[0, 0.94, 0]} material={M.plaster} castShadow receiveShadow>
-        <boxGeometry args={[2.03, 0.96, 1.48]} />
+        {/* Inset slightly from the stone base and corner timbers to avoid coplanar z-fighting while rotating. */}
+        <boxGeometry args={[1.97, 0.96, 1.48]} />
       </mesh>
       <mesh position={[0, 0.57, 0]} material={M.stone} castShadow receiveShadow>
         <boxGeometry args={[2.07, 0.24, 1.52]} />
       </mesh>
       {[-1, 1].map((sx) =>
         [-1, 1].map((sz) => (
-          <Beam key={`${sx}${sz}`} position={[sx * 0.975, 0.91, sz * 0.705]} size={[0.12, 0.98, 0.12]} material={M.woodDark} />
+          <Beam key={`${sx}${sz}`} position={[sx * 0.95, 0.91, sz * 0.705]} size={[0.12, 0.98, 0.12]} material={M.woodDark} />
         )),
       )}
       {[0.72, 1.39].map((y) => (
@@ -527,8 +528,8 @@ export function Bakery({ position, rotation }: { position: V3; rotation: number 
       ))}
       {[-0.26, 0.34].map((z) => (
         <group key={`side${z}`}>
-          <Beam position={[1.018, 0.99, z]} size={[0.045, 0.66, 0.09]} material={M.woodDark} />
-          <Beam position={[-1.018, 0.99, z]} size={[0.045, 0.66, 0.09]} material={M.woodDark} />
+          <Beam position={[1.0, 0.99, z]} size={[0.045, 0.66, 0.09]} material={M.woodDark} />
+          <Beam position={[-1.0, 0.99, z]} size={[0.045, 0.66, 0.09]} material={M.woodDark} />
         </group>
       ))}
       {[-0.77, 0.77].map((x) => (

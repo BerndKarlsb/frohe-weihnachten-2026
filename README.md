@@ -145,6 +145,8 @@ entsprechenden `char…`-Presets abgebildet.
 * Prozedural gebautes Low-Poly-Dorf (keine externen 3D-Dateien): Fachwerk-Backhaus mit Ziegeldach, Schneeläden und Laternen,
   Uhrturm mit angebauter Kapelle, offener Oktogonal-Pavillon, gemauerte Bogenbrücke mit Kopfsteinpflaster, vereiste Teichfläche
   mit Glanzlichtern sowie weihnachtlich geschmückte Tannen
+* Beim Backhaus sind Seitenwände und Eckständer leicht vom steinernen Sockelband abgesetzt, damit beim Drehen
+  keine deckungsgleichen Flächen flimmern
 * Weiche Winterbeleuchtung mit warmen Lichtpools auf Schnee und Eis, funkelndem Schneefall und Bokeh-Lichtern im Hintergrund
 * Die 13 HumanKit-Charaktere laufen animiert auf zwei Rundwegen durchs Dorf; der weiße Charakter-Labor
   bleibt zum Einzelprüfen der Presets erhalten
