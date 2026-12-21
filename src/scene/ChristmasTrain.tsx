@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+import { runtime } from '../runtime'
 import {
   TRAIN_COLORS,
   TrainCargoWagon,
@@ -96,10 +97,11 @@ export function ChristmasTrain() {
   const units = useRef<Array<THREE.Group | null>>([])
 
   useFrame(({ clock }) => {
+    const time = runtime.photoTrainTime ?? clock.elapsedTime
     for (let i = 0; i < WAGONS.length; i++) {
       const group = units.current[i]
       if (!group) continue
-      placeOnRim(group, trainAngle(WAGONS[i].z, clock.elapsedTime))
+      placeOnRim(group, trainAngle(WAGONS[i].z, time))
     }
   })
 

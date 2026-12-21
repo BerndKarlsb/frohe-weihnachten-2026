@@ -155,8 +155,9 @@ export function Controller() {
     }
     r.polar = THREE.MathUtils.damp(r.polar, targetPolar, 3, dt)
     r.off = THREE.MathUtils.damp(r.off, targetOff, 2.5, dt)
-    cam.position.set(0, TARGET.y + r.dist * r.zoom * Math.cos(r.polar), r.dist * r.zoom * Math.sin(r.polar))
-    cam.lookAt(TARGET)
+    const aim = runtime.photoTarget ?? TARGET
+    cam.position.set(aim.x, aim.y + r.dist * r.zoom * Math.cos(r.polar), aim.z + r.dist * r.zoom * Math.sin(r.polar))
+    cam.lookAt(aim)
     cam.setViewOffset(size.width, size.height, 0, r.off * size.height, size.width, size.height)
 
     // --- turntable ---

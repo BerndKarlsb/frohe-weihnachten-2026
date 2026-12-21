@@ -1501,16 +1501,16 @@ export const CHARACTER_SHEET_HUMANS = {
     hasScarf: true,
     scarfColor: '#1f4556',
   },
-  /** Top Row 5: Blonde woman in golden-ochre coat & flat beanie */
+  /** Top Row 5: Blonde woman in dusty rose coat & flat beanie */
   char05: {
     size: 'adultFemale',
-    coatColor: '#d49b4b',
+    coatColor: '#b85e78',
     beanieType: 'flat',
-    beanieColor: '#d9a152',
+    beanieColor: '#c7738b',
     hairType: 'women',
     hairColor: '#dfc184',
     hasScarf: true,
-    scarfColor: '#9b6c2d',
+    scarfColor: '#7f3e52',
   },
   /** Top Row 6: Taller, slimmer green coat character with flat green beanie */
   char06: {
@@ -1533,16 +1533,16 @@ export const CHARACTER_SHEET_HUMANS = {
     hasScarf: true,
     scarfColor: '#a3752e',
   },
-  /** Bottom Row 2: Black-haired woman in rich amber coat & flat beanie */
+  /** Bottom Row 2: Black-haired woman in deep teal coat & flat beanie */
   char08: {
     size: 'adultFemale',
-    coatColor: '#cf8c3c',
+    coatColor: '#2f7b83',
     beanieType: 'flat',
-    beanieColor: '#d59343',
+    beanieColor: '#3a8c93',
     hairType: 'women',
     hairColor: '#23201e',
     hasScarf: true,
-    scarfColor: '#915d21',
+    scarfColor: '#205159',
   },
   /** Bottom Row 3: Tallest boy in teal-blue coat, flat beanie & dark brown bangs */
   char09: {

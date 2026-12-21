@@ -1,4 +1,4 @@
-import type { Group, Object3D } from 'three'
+import type { Group, Object3D, Vector3 } from 'three'
 
 export interface SavedView {
   zoom: number
@@ -17,6 +17,10 @@ export const runtime = {
   viewBeforeOpening: null as SavedView | null,
   /** True once the camera has finished zooming out for a gift opening. */
   openingCameraReady: true,
+  /** Optional look-at point for the pre-composed Familienfoto staging. */
+  photoTarget: null as Vector3 | null,
+  /** Freezes the rim train at a chosen clock time while the Familienfoto is captured. */
+  photoTrainTime: null as number | null,
   diorama: null as Group | null,
   gifts: new Map<number, Group>(),
   hitboxes: new Map<number, Object3D>(),

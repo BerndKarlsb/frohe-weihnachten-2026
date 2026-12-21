@@ -86,8 +86,11 @@ Für die echten Medien ist das nicht nötig.
    Oben rechts speichert **„Bildschirmfoto“** die aktuelle Dorfansicht als PNG – mit genau dem Zoom, Kipp- und
    Drehwinkel sowie den Charakterpositionen des Augenblicks. Der Button selbst ist nicht Teil des Bildes.
    Direkt darunter lädt **„Familienfoto“** ein fest hinterlegtes Gruppenfoto (`public/media/familienfoto.png`)
-   herunter: alle 13 Charaktere als vier Paare nach hinten gestaffelt und die fünf Kinder davor, mit dem
-   Rentierhund im Vordergrund und der Spielzeugeisenbahn am Bildrand.
+   herunter: alle 13 Charaktere auf der vorderen Brückenhälfte. Die vier Männer stehen als Paare direkt hinter
+   ihren Partnerinnen; die drei Frauen tragen jetzt klar unterscheidbare Mäntel in Senfgelb, Altrosa und Petrol.
+   Davor reihen sich die fünf Kinder auf, im Vordergrund schaut der Rentierhund mit leuchtender Nase zur Seite,
+   und die Spielzeugeisenbahn fährt unten durchs Bild. Aufgenommen mit der maximalen Nähe (`zoom = 0.3`),
+   der niedrigsten Kameraneigung und einer Dorfdrehung von `1.85`.
    Das Dorf lässt sich nicht verschieben – der Drehpunkt bleibt in der Mitte. Der maximale Zoom kommt jetzt
    näher heran als zuvor. Sind nach 8 Sekunden keine unentdeckten Geschenke sichtbar, erscheint der Hinweis
    „↔ Dorf drehen“.
