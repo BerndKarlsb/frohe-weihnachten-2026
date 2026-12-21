@@ -85,6 +85,9 @@ Für die echten Medien ist das nicht nötig.
    mit zwei Fingern (bzw. Mausrad) zoomen, Geschenke antippen.
    Oben rechts speichert **„Bildschirmfoto“** die aktuelle Dorfansicht als PNG – mit genau dem Zoom, Kipp- und
    Drehwinkel sowie den Charakterpositionen des Augenblicks. Der Button selbst ist nicht Teil des Bildes.
+   Direkt darunter lädt **„Familienfoto“** ein fest hinterlegtes Gruppenfoto (`public/media/familienfoto.png`)
+   herunter: alle 13 Charaktere als vier Paare nach hinten gestaffelt und die fünf Kinder davor, mit dem
+   Rentierhund im Vordergrund und der Spielzeugeisenbahn am Bildrand.
    Das Dorf lässt sich nicht verschieben – der Drehpunkt bleibt in der Mitte. Der maximale Zoom kommt jetzt
    näher heran als zuvor. Sind nach 8 Sekunden keine unentdeckten Geschenke sichtbar, erscheint der Hinweis
    „↔ Dorf drehen“.

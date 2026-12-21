@@ -96,7 +96,34 @@ function ScreenshotButton() {
       aria-label="Bildschirmfoto der aktuellen Dorfansicht speichern"
       aria-live="polite"
     >
-      {saved ? '✓ Gespeichert' : '📷 Bildschirmfoto'}
+      {saved ? '✓ Gespeichert' : 'Bildschirmfoto'}
+    </button>
+  )
+}
+
+function FamilyPhotoButton() {
+  const phase = useGame((s) => s.phase)
+  const [saved, setSaved] = useState(false)
+
+  useEffect(() => {
+    if (!saved) return
+    const timer = window.setTimeout(() => setSaved(false), 1800)
+    return () => window.clearTimeout(timer)
+  }, [saved])
+
+  const downloadFamilyPhoto = () => {
+    void saveImage('./media/familienfoto.png', 'Weihnachtsdorf_Familienfoto.png').then(() => setSaved(true))
+  }
+
+  return (
+    <button
+      type="button"
+      className={`snapshot family glass ${phase === 'SEARCHING' ? '' : 'hidden'}`}
+      onClick={downloadFamilyPhoto}
+      aria-label="Vorgefertigtes Familienfoto herunterladen"
+      aria-live="polite"
+    >
+      {saved ? '✓ Gespeichert' : 'Familienfoto'}
     </button>
   )
 }
@@ -346,6 +373,7 @@ export default function App() {
       )}
       <div className={`swipe glass ${swipe ? 'on' : ''}`}>↔ Dorf drehen</div>
       <ScreenshotButton />
+      <FamilyPhotoButton />
       <Landing />
       <ControlIntro />
       <DecoyOverlay />

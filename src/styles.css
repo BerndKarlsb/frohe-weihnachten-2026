@@ -552,6 +552,9 @@ body,
 .snapshot:active {
   transform: scale(0.96);
 }
+.snapshot.family {
+  top: calc(env(safe-area-inset-top, 0px) + 58px);
+}
 .snapshot.hidden {
   opacity: 0;
   visibility: hidden;
