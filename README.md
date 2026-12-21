@@ -119,6 +119,11 @@ Der Rentierhund (`ReindeerDog`) steht still, mittig vor dem Schlitten, mit Blick
 rote Nase leuchtet. Er ist kein HumanKit-Preset und läuft nicht mit den animierten Figuren. Im Labor
 lässt er sich mit `/?lab=dog&angle=0&zoom=1000` ansehen.
 
+Auf dem schmalen Holzkranz rund um das Dorf verläuft eine kreisförmige Spielzeugeisenbahn: zwei goldene
+Schienen mit hölzernen Schwellen. Der Weihnachtszug aus der gelieferten `TrainKit.tsx` fährt mit allen
+fünf Wagen endlos rundherum (ca. 90 Sekunden pro Runde). Jeder Wagen folgt tangential seiner eigenen
+Bogenposition, damit auch die langen Wagen sauber in der Kurve liegen.
+
 ### Weißes Charakter-Labor
 
 Jedes Preset lässt sich einzeln vor rein weißem Hintergrund prüfen – z. B. mit

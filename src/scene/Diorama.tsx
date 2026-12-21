@@ -11,6 +11,7 @@ import { M, glowTex, poolTex } from './materials'
 import { SPOTS, faceCenter, snowHeight } from './world'
 import { VillageCharacters } from './VillageCharacters'
 import { ReindeerDog } from './ReindeerDog'
+import { ChristmasTrain } from './ChristmasTrain'
 
 const SLEIGH_X = -0.64
 const SLEIGH_Z = 4.06
@@ -161,6 +162,7 @@ export function Diorama({ boxCount }: { boxCount: number }) {
       <group position={[DOG_X, snowHeight(DOG_X, DOG_Z) + 0.005, DOG_Z]} rotation={[0, SLEIGH_ROTATION, 0]}>
         <ReindeerDog />
       </group>
+      <ChristmasTrain />
 
       <Pine position={at(-3.4, 2.7)} scale={0.95} seed={1} />
       <Pine position={at(-2.9, 3.25)} scale={0.7} seed={9} />
