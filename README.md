@@ -85,7 +85,7 @@ Für die echten Medien ist das nicht nötig.
    mit zwei Fingern (bzw. Mausrad) zoomen, Geschenke antippen.
    Oben rechts speichert **„Bildschirmfoto“** die aktuelle Dorfansicht als PNG – mit genau dem Zoom, Kipp- und
    Drehwinkel sowie den Charakterpositionen des Augenblicks. Der Button selbst ist nicht Teil des Bildes.
-   Direkt darunter lädt **„Familienfoto“** ein fest hinterlegtes Gruppenfoto (`public/media/familienfoto.png`)
+   Oben links lädt **„Familienfoto“** ein fest hinterlegtes Gruppenfoto (`public/media/familienfoto.png`)
    herunter: alle 13 Charaktere auf der vorderen Brückenhälfte. Die vier Männer stehen als Paare direkt hinter
    ihren Partnerinnen; die drei Frauen tragen jetzt klar unterscheidbare Mäntel in Senfgelb, Altrosa und Petrol.
    Davor reihen sich die fünf Kinder auf, im Vordergrund schaut der Rentierhund mit leuchtender Nase zur Seite,

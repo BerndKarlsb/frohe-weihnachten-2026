@@ -553,7 +553,8 @@ body,
   transform: scale(0.96);
 }
 .snapshot.family {
-  top: calc(env(safe-area-inset-top, 0px) + 58px);
+  left: 14px;
+  right: auto;
 }
 .snapshot.hidden {
   opacity: 0;
