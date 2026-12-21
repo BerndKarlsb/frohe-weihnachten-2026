@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import type { ThreeElements } from '@react-three/fiber';
+import { M, glowTex } from './materials';
 
 export const TRAIN_COLORS = {
   gold: '#dca232',
@@ -249,6 +250,7 @@ function SideGarlands({
 
 export function TrainSteamEngine(props: ThreeElements['group']) {
   const cabRoofGeo = useMemo(() => buildArchedRoofGeo(0.296, 0.048, 0.016, 0.246), []);
+  const headlightTarget = useMemo(() => new THREE.Object3D(), []);
 
   const cowcatcherSlats = [-0.084, -0.056, -0.028, 0, 0.028, 0.056, 0.084];
 
@@ -338,10 +340,32 @@ export function TrainSteamEngine(props: ThreeElements['group']) {
           <boxGeometry args={[0.048, 0.052, 0.044]} />
           <meshStandardMaterial color={TRAIN_COLORS.gold} roughness={0.38} metalness={0.42} flatShading />
         </mesh>
-        <mesh position={[0, 0, 0.023]} rotation={[Math.PI * 0.5, 0, 0]}>
+        <mesh position={[0, 0, 0.023]} rotation={[Math.PI * 0.5, 0, 0]} material={M.lantern}>
           <cylinderGeometry args={[0.016, 0.016, 0.006, 8]} />
-          <meshStandardMaterial color={TRAIN_COLORS.windowGlow} emissive="#ffb84d" emissiveIntensity={0.35} flatShading />
         </mesh>
+        <sprite position={[0, 0, 0.035]} scale={[0.15, 0.15, 1]}>
+          <spriteMaterial
+            map={glowTex}
+            color="#ffd18a"
+            transparent
+            opacity={0.68}
+            depthWrite={false}
+            blending={THREE.AdditiveBlending}
+            toneMapped={false}
+          />
+        </sprite>
+        {/* A small forward beam: the source sits just ahead of the boiler so the lamp doesn't wash out the engine. */}
+        <primitive object={headlightTarget} position={[0, 0, 1.15]} />
+        <spotLight
+          position={[0, 0, 0.28]}
+          target={headlightTarget}
+          color="#ffd08a"
+          intensity={1.8}
+          distance={2.6}
+          angle={0.34}
+          penumbra={0.85}
+          decay={2}
+        />
       </group>
 
       {/* Smokestack */}
@@ -407,6 +431,10 @@ export function TrainSteamEngine(props: ThreeElements['group']) {
                 <mesh position={[0, -0.068, 0]}>
                   <boxGeometry args={[0.008, 0.01, 0.072]} />
                   <meshStandardMaterial color={TRAIN_COLORS.gold} roughness={0.4} metalness={0.4} flatShading />
+                </mesh>
+                {/* Warm glass set just behind the open frame, so the cab windows glow like the village windows. */}
+                <mesh position={[-sx * 0.005, 0, 0]} material={M.window}>
+                  <boxGeometry args={[0.004, 0.13, 0.064]} />
                 </mesh>
               </group>
             ))}
@@ -573,9 +601,8 @@ function PassengerCoachBase({
             <boxGeometry args={[0.088, 0.256, 0.008]} />
             <meshStandardMaterial color={TRAIN_COLORS.redDark} roughness={0.75} flatShading />
           </mesh>
-          <mesh position={[0, 0.052, dir * 0.004]}>
+          <mesh position={[0, 0.052, dir * 0.004]} material={M.window}>
             <boxGeometry args={[0.058, 0.088, 0.006]} />
-            <meshStandardMaterial color={TRAIN_COLORS.windowGlow} roughness={0.4} flatShading />
           </mesh>
         </group>
       ))}
@@ -588,9 +615,8 @@ function PassengerCoachBase({
               <boxGeometry args={[0.008, 0.104, 0.082]} />
               <meshStandardMaterial color={TRAIN_COLORS.gold} roughness={0.42} metalness={0.36} flatShading />
             </mesh>
-            <mesh position={[sx * 0.003, 0, 0]}>
+            <mesh position={[sx * 0.003, 0, 0]} material={M.window}>
               <boxGeometry args={[0.005, 0.086, 0.066]} />
-              <meshStandardMaterial color={TRAIN_COLORS.windowGlow} roughness={0.38} flatShading />
             </mesh>
             <mesh position={[sx * 0.006, 0, 0]}>
               <boxGeometry args={[0.004, 0.088, 0.007]} />

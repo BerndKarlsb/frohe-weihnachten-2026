@@ -128,7 +128,9 @@ lässt er sich mit `/?lab=dog&angle=0&zoom=1000` ansehen.
 Auf dem schmalen Holzkranz rund um das Dorf verläuft eine kreisförmige Spielzeugeisenbahn: zwei goldene
 Schienen mit hölzernen Schwellen. Der Weihnachtszug aus der gelieferten `TrainKit.tsx` fährt mit allen
 fünf Wagen endlos rundherum (ca. 90 Sekunden pro Runde). Jeder Wagen folgt tangential seiner eigenen
-Bogenposition, damit auch die langen Wagen sauber in der Kurve liegen.
+Bogenposition, damit auch die langen Wagen sauber in der Kurve liegen. Die Fenster der Personenwagen und
+der Führerkanzel leuchten mit demselben warmen Leuchtmaterial wie die Häuserfenster. Eine kleine goldene
+Frontlaterne mit weichem Lichtschein und warmem Lichtkegel sitzt vorn an der Dampflok.
 
 ### Weißes Charakter-Labor
 
