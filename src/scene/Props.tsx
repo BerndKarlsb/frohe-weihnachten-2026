@@ -9,6 +9,7 @@ type V3 = [number, number, number]
 
 const moundGeo = mound(3)
 const clumpGeo = new THREE.IcosahedronGeometry(1, 1)
+const TWINKLE_BASE = 1.25
 
 export function SnowMound({
   position,
@@ -108,14 +109,30 @@ export function ChristmasTree({ position }: { position: V3 }) {
   const { tiers, clumps, ornaments, beads, wire } = useTreeData()
   const beadsRef = useRef<THREE.InstancedMesh>(null)
   const ornRef = useRef<THREE.InstancedMesh>(null)
+  const twinkleColor = useMemo(() => new THREE.Color(), [])
+  const twinkles = useMemo(() => {
+    const rnd = mulberry(4217)
+    return beads.map(() => {
+      const period = 9.5 + rnd() * 13.5
+      return {
+        period,
+        duration: 2 + rnd() * 2.4,
+        offset: rnd() * period,
+        strength: 0.3 + rnd() * 0.36,
+      }
+    })
+  }, [beads])
 
   useLayoutEffect(() => {
     const m = new THREE.Matrix4()
+    const tint = new THREE.Color()
     beads.forEach((p, i) => {
       m.makeTranslation(p.x, p.y, p.z)
       beadsRef.current!.setMatrixAt(i, m)
+      beadsRef.current!.setColorAt(i, tint.setScalar(TWINKLE_BASE))
     })
     beadsRef.current!.instanceMatrix.needsUpdate = true
+    beadsRef.current!.instanceColor!.needsUpdate = true
     ornaments.forEach((o, i) => {
       m.compose(o.p, new THREE.Quaternion(), new THREE.Vector3(o.s, o.s, o.s))
       ornRef.current!.setMatrixAt(i, m)
@@ -124,6 +141,21 @@ export function ChristmasTree({ position }: { position: V3 }) {
     ornRef.current!.instanceMatrix.needsUpdate = true
     ornRef.current!.instanceColor!.needsUpdate = true
   }, [beads, ornaments])
+
+  useFrame(({ clock }) => {
+    const mesh = beadsRef.current
+    if (!mesh?.instanceColor) return
+    const t = clock.elapsedTime
+    for (let i = 0; i < twinkles.length; i++) {
+      const tw = twinkles[i]
+      // One short, soft swell per bulb per cycle; independent offsets make the
+      // string wake up a few individual lights at a time rather than as a wave.
+      const u = ((t + tw.offset) % tw.period) / tw.duration
+      const glow = u < 1 ? Math.sin(Math.PI * u) ** 2 : 0
+      mesh.setColorAt(i, twinkleColor.setScalar(TWINKLE_BASE + glow * tw.strength))
+    }
+    mesh.instanceColor.needsUpdate = true
+  })
 
   return (
     <group position={position}>
@@ -138,8 +170,9 @@ export function ChristmasTree({ position }: { position: V3 }) {
       ))}
       <Clumps items={clumps} />
       <mesh geometry={wire} material={M.cable} />
-      <instancedMesh ref={beadsRef} args={[undefined, undefined, beads.length]} material={M.fairy}>
+      <instancedMesh ref={beadsRef} args={[undefined, undefined, beads.length]}>
         <sphereGeometry args={[0.037, 6, 4]} />
+        <meshBasicMaterial color="#ffd486" toneMapped={false} />
       </instancedMesh>
       <instancedMesh ref={ornRef} args={[undefined, undefined, ornaments.length]}>
         <sphereGeometry args={[1, 10, 8]} />

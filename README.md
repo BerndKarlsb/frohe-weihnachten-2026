@@ -146,6 +146,8 @@ entsprechenden `char…`-Presets abgebildet.
   Uhrturm mit angebauter Kapelle, offener Oktogonal-Pavillon, gemauerte Bogenbrücke mit Kopfsteinpflaster, vereiste Teichfläche
   mit Glanzlichtern sowie weihnachtlich geschmückte Tannen
 * Weiche Winterbeleuchtung mit warmen Lichtpools auf Schnee und Eis, funkelndem Schneefall und Bokeh-Lichtern im Hintergrund
+* Die 94 Lämpchen der Weihnachtsbaum-Lichterkette glimmen einzeln: Jedes bekommt in zufälligem Abstand ein kurzes,
+  weich ein- und auslaufendes Aufglühen; Bloom macht das warme Licht dabei etwas größer
 * Die 13 HumanKit-Charaktere laufen animiert auf zwei Rundwegen durchs Dorf; der weiße Charakter-Labor
   bleibt zum Einzelprüfen der Presets erhalten
 * Die gesamte Oberfläche nutzt die lokal eingebundene Schrift Dancing Script; der geöffnete Vordergrundkasten
