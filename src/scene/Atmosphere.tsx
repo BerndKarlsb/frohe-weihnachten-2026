@@ -129,7 +129,7 @@ void main() {
 }
 `
 
-export function Snow({ count = 480 }: { count?: number }) {
+export function Snow({ count = 720 }: { count?: number }) {
   const gl = useThree((s) => s.gl)
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
   const size = useThree((s) => s.size)
