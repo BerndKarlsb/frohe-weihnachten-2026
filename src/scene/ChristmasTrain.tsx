@@ -16,8 +16,9 @@ const TRACK_RADIUS = 5.275
 const RIM_Y = 0.625
 const TIE_COUNT = 128
 const TIE_HEIGHT = 0.026
-const TIE_LENGTH = 0.37
-const GAUGE = 0.111
+const TRAIN_SCALE = 2
+const TIE_LENGTH = 0.37 * TRAIN_SCALE
+const GAUGE = 0.111 * TRAIN_SCALE
 const RAIL_RADIUS = 0.012
 const RAIL_Y = RIM_Y + TIE_HEIGHT + RAIL_RADIUS
 const TRAIN_Y = RAIL_Y + RAIL_RADIUS
@@ -83,7 +84,7 @@ function Track() {
 }
 
 function trainAngle(zOffset: number, time: number) {
-  return TRAIN_START + (time * TRAIN_SPEED + zOffset) / TRACK_RADIUS
+  return TRAIN_START + (time * TRAIN_SPEED + zOffset * TRAIN_SCALE) / TRACK_RADIUS
 }
 
 function placeOnRim(group: THREE.Group, angle: number) {
@@ -114,6 +115,7 @@ export function ChristmasTrain() {
           ref={(group) => {
             units.current[i] = group
           }}
+          scale={TRAIN_SCALE}
         >
           <Component />
         </group>

@@ -136,7 +136,9 @@ Schienen mit hölzernen Schwellen. Der Weihnachtszug aus der gelieferten `TrainK
 fünf Wagen endlos rundherum (ca. 90 Sekunden pro Runde). Jeder Wagen folgt tangential seiner eigenen
 Bogenposition, damit auch die langen Wagen sauber in der Kurve liegen. Die Fenster der Personenwagen und
 der Führerkanzel leuchten mit demselben warmen Leuchtmaterial wie die Häuserfenster. Eine kleine goldene
-Frontlaterne mit weichem Lichtschein und warmem Lichtkegel sitzt vorn an der Dampflok.
+Frontlaterne mit weichem Lichtschein und warmem Lichtkegel sitzt vorn an der Dampflok. Der gesamte Zug
+ist doppelt so groß wie ursprünglich; Spurweite, Schwellenlänge und Wagenabstände wurden passend
+mitverdoppelt, die Runde dauert weiterhin etwa 90 Sekunden.
 
 ### Weißes Charakter-Labor
 
