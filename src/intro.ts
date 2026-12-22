@@ -2,7 +2,7 @@
 export const INTRO_STEPS = [
   { id: 'turn', label: 'Drehen', duration: 2700 },
   { id: 'zoom', label: 'Zoomen', duration: 3000 },
-  { id: 'pan', label: 'Pan', duration: 2500 },
+  { id: 'pan', label: 'Kippen', duration: 2500 },
 ] as const
 
 export type IntroStepId = (typeof INTRO_STEPS)[number]['id']

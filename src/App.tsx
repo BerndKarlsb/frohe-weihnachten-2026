@@ -133,7 +133,7 @@ function FamilyPhotoButton() {
 const INTRO_LABELS: Record<IntroStepId, string> = {
   turn: 'Drehen: Finger waagerecht über den Bildschirm bewegen.',
   zoom: 'Zoomen: Zwei Finger auseinanderziehen und wieder zusammenführen.',
-  pan: 'Pan: Finger senkrecht über den Bildschirm bewegen.',
+  pan: 'Kippen: Finger senkrecht über den Bildschirm bewegen.',
 }
 
 function ControlIntro() {
