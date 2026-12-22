@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { loadConfig, type MemoryItem, type Parent } from './config'
 import { useGame } from './store'
 import { runtime } from './runtime'
@@ -204,11 +204,204 @@ function ControlIntro() {
   )
 }
 
+const MAX_IMAGE_ZOOM = 4
+type ImageView = { scale: number; x: number; y: number }
+const RESET_IMAGE_VIEW: ImageView = { scale: 1, x: 0, y: 0 }
+
+function fitImageView(view: ImageView, image: HTMLImageElement | null, box: HTMLDivElement | null): ImageView {
+  const scale = Math.min(MAX_IMAGE_ZOOM, Math.max(1, view.scale))
+  if (!image?.naturalWidth || !image.naturalHeight || !box) return { ...RESET_IMAGE_VIEW, scale }
+  const rect = box.getBoundingClientRect()
+  if (rect.width <= 0 || rect.height <= 0) return { ...view, scale }
+  const fit = Math.min(rect.width / image.naturalWidth, rect.height / image.naturalHeight)
+  const maxX = Math.max(0, (image.naturalWidth * fit * scale - rect.width) / 2)
+  const maxY = Math.max(0, (image.naturalHeight * fit * scale - rect.height) / 2)
+  return {
+    scale,
+    x: Math.min(maxX, Math.max(-maxX, view.x)),
+    y: Math.min(maxY, Math.max(-maxY, view.y)),
+  }
+}
+
+/** Pinch, wheel and double-tap zoom with drag-to-pan for opened photos. */
+function ZoomableImage({ src, alt }: { src: string; alt: string }) {
+  const boxRef = useRef<HTMLDivElement>(null)
+  const imgRef = useRef<HTMLImageElement>(null)
+  const [view, setView] = useState<ImageView>(RESET_IMAGE_VIEW)
+  const viewRef = useRef(view)
+  const pointers = useRef(new Map<number, { x: number; y: number }>())
+  const dragRef = useRef<{ x: number; y: number; view: ImageView } | null>(null)
+  const pinchRef = useRef<{ distance: number; midX: number; midY: number; view: ImageView } | null>(null)
+  const lastTap = useRef<{ time: number; x: number; y: number } | null>(null)
+  const gestureMoved = useRef(false)
+  const gesturePinched = useRef(false)
+
+  function applyView(next: ImageView) {
+    const fitted = fitImageView(next, imgRef.current, boxRef.current)
+    viewRef.current = fitted
+    setView(fitted)
+  }
+
+  function zoomAt(clientX: number, clientY: number, targetScale: number) {
+    const box = boxRef.current
+    if (!box) return
+    const rect = box.getBoundingClientRect()
+    const mx = clientX - (rect.left + rect.width / 2)
+    const my = clientY - (rect.top + rect.height / 2)
+    const current = viewRef.current
+    const scale = Math.min(MAX_IMAGE_ZOOM, Math.max(1, targetScale))
+    const ratio = scale / current.scale
+    applyView({ scale, x: mx - ratio * (mx - current.x), y: my - ratio * (my - current.y) })
+  }
+
+  useEffect(() => {
+    viewRef.current = RESET_IMAGE_VIEW
+    setView(RESET_IMAGE_VIEW)
+    pointers.current.clear()
+    dragRef.current = null
+    pinchRef.current = null
+    lastTap.current = null
+  }, [src])
+
+  useEffect(() => {
+    const box = boxRef.current
+    if (!box) return
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
+      const target = viewRef.current.scale * Math.exp(-delta * 0.0015)
+      zoomAt(e.clientX, e.clientY, target)
+    }
+    const keepInBounds = () => applyView(viewRef.current)
+    box.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('resize', keepInBounds)
+    return () => {
+      box.removeEventListener('wheel', onWheel)
+      window.removeEventListener('resize', keepInBounds)
+    }
+  }, [])
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      // A synthetic or already-cancelled pointer can still be handled without capture.
+    }
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pointers.current.size === 1) {
+      dragRef.current = { x: e.clientX, y: e.clientY, view: viewRef.current }
+      pinchRef.current = null
+      gestureMoved.current = false
+      gesturePinched.current = false
+    } else if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()]
+      gestureMoved.current = true
+      gesturePinched.current = true
+      dragRef.current = null
+      pinchRef.current = {
+        distance: Math.hypot(a.x - b.x, a.y - b.y),
+        midX: (a.x + b.x) / 2,
+        midY: (a.y + b.y) / 2,
+        view: viewRef.current,
+      }
+    }
+    e.preventDefault()
+  }
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const pointer = pointers.current.get(e.pointerId)
+    if (!pointer) return
+    pointer.x = e.clientX
+    pointer.y = e.clientY
+
+    if (pointers.current.size >= 2 && pinchRef.current) {
+      const box = boxRef.current
+      if (!box) return
+      const [a, b] = [...pointers.current.values()]
+      const distance = Math.hypot(a.x - b.x, a.y - b.y)
+      if (distance < 1) return
+      const rect = box.getBoundingClientRect()
+      const cx = rect.left + rect.width / 2
+      const cy = rect.top + rect.height / 2
+      const midX = (a.x + b.x) / 2
+      const midY = (a.y + b.y) / 2
+      const start = pinchRef.current
+      const scale = Math.min(MAX_IMAGE_ZOOM, Math.max(1, (start.view.scale * distance) / start.distance))
+      const ratio = scale / start.view.scale
+      applyView({
+        scale,
+        x: midX - cx - ratio * (start.midX - cx - start.view.x),
+        y: midY - cy - ratio * (start.midY - cy - start.view.y),
+      })
+      e.preventDefault()
+      return
+    }
+
+    const drag = dragRef.current
+    if (!drag) return
+    const dx = e.clientX - drag.x
+    const dy = e.clientY - drag.y
+    if (Math.hypot(dx, dy) > 4) gestureMoved.current = true
+    applyView({ ...drag.view, x: drag.view.x + dx, y: drag.view.y + dy })
+    e.preventDefault()
+  }
+
+  const finishPointer = (e: ReactPointerEvent<HTMLDivElement>, cancelled = false) => {
+    if (!pointers.current.has(e.pointerId)) return
+    pointers.current.delete(e.pointerId)
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
+    if (pointers.current.size === 0) {
+      const isTap = !cancelled && !gestureMoved.current && !gesturePinched.current
+      if (isTap) {
+        const now = performance.now()
+        const last = lastTap.current
+        if (last && now - last.time < 340 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 32) {
+          lastTap.current = null
+          zoomAt(e.clientX, e.clientY, viewRef.current.scale > 1.05 ? 1 : 2.5)
+        } else {
+          lastTap.current = { time: now, x: e.clientX, y: e.clientY }
+        }
+      } else {
+        lastTap.current = null
+      }
+      dragRef.current = null
+      pinchRef.current = null
+    } else if (pointers.current.size === 1) {
+      pinchRef.current = null
+      const [remaining] = [...pointers.current.values()]
+      dragRef.current = { x: remaining.x, y: remaining.y, view: viewRef.current }
+    }
+  }
+
+  return (
+    <div
+      ref={boxRef}
+      className={`zoom-surface ${view.scale > 1 ? 'zoomed' : ''}`}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={(e) => finishPointer(e)}
+      onPointerCancel={(e) => finishPointer(e, true)}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        draggable={false}
+        onLoad={() => applyView(viewRef.current)}
+        style={{ transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})` }}
+      />
+    </div>
+  )
+}
+
 function Video({ src, play }: { src: string; play: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [muted, setMuted] = useState(false)
   const [needsSoundTap, setNeedsSoundTap] = useState(false)
   const [paused, setPaused] = useState(false)
+  const [ended, setEnded] = useState(false)
 
   useEffect(() => {
     const v = ref.current
@@ -224,6 +417,7 @@ function Video({ src, play }: { src: string; play: boolean }) {
     setMuted(false)
     setNeedsSoundTap(false)
     setPaused(false)
+    setEnded(false)
     const start = async () => {
       try {
         await v.play()
@@ -271,10 +465,39 @@ function Video({ src, play }: { src: string; play: boolean }) {
     }
   }
 
+  const replay = () => {
+    const v = ref.current
+    if (!v) return
+    v.currentTime = 0
+    setEnded(false)
+    setPaused(false)
+    void v.play().catch(() => {
+      v.muted = true
+      setMuted(true)
+      setNeedsSoundTap(true)
+      setPaused(true)
+      void v.play().catch(() => undefined)
+    })
+  }
+
   return (
     <>
-      <video ref={ref} src={src} playsInline loop controls={false} preload="auto" />
-      {play && (
+      <video
+        ref={ref}
+        src={src}
+        playsInline
+        controls={false}
+        preload="auto"
+        onPlaying={() => {
+          setPaused(false)
+          setEnded(false)
+        }}
+        onEnded={() => {
+          setEnded(true)
+          setPaused(true)
+        }}
+      />
+      {play && !ended && (
         <button
           className={`video-sound ${needsSoundTap ? 'needs-sound' : ''}`}
           onClick={toggleSound}
@@ -283,12 +506,18 @@ function Video({ src, play }: { src: string; play: boolean }) {
           {paused ? '▶ Mit Ton abspielen' : muted ? '🔇 Ton an' : '🔊 Ton aus'}
         </button>
       )}
+      {play && ended && (
+        <button className="video-replay" onClick={replay} aria-label="Video noch einmal abspielen">
+          <span className="video-replay-icon" aria-hidden="true">▶</span>
+          <span>Nochmal abspielen</span>
+        </button>
+      )}
     </>
   )
 }
 
 function Media({ item, play }: { item: MemoryItem; play: boolean }) {
-  return item.type === 'video' ? <Video src={item.src} play={play} /> : <img src={item.src} alt="Erinnerung" draggable={false} />
+  return item.type === 'video' ? <Video src={item.src} play={play} /> : <ZoomableImage src={item.src} alt="Erinnerung" />
 }
 
 function DecoyOverlay() {
@@ -346,7 +575,7 @@ function FinalOverlay() {
         <div className="stagearea">
           {gift && phase === 'OPENING_FINAL' && (
             <div className={`frame square ${show ? 'show' : ''}`}>
-              <img src={gift.image} alt="Dein Gutschein" draggable={false} />
+              <ZoomableImage src={gift.image} alt="Dein Gutschein" />
             </div>
           )}
         </div>

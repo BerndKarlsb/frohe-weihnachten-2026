@@ -103,7 +103,10 @@ Für die echten Medien ist das nicht nötig.
 3. **Falsche Geschenke (1–16):** Foto/Video bildschirmfüllend im passenden Seitenverhältnis. Wo das Medium den
    Bildschirm nicht ausfüllt, bleibt das Dorf sichtbar; die Glas-Bedienleiste in der Optik der Startseite liegt
    darüber („Ups, falsches Geschenk aufgemacht. Aber dafür eine schöne Erinnerung von diesem Jahr gefunden.“ →
-   „Weiter suchen“). Alle Texte verwenden die eingebettete Weihnachtsschrift „Dancing Script“.
+   „Weiter suchen“). Fotos lassen sich per Zwei-Finger-Geste oder Mausrad vergrößern und verschieben;
+   Doppeltippen wechselt zwischen Normalansicht und Vergrößerung. Videos laufen einmal bis zum Ende und bleiben dann mit einem
+   „Nochmal abspielen“-Button stehen, statt in einer Schleife weiterzulaufen. Alle Texte verwenden die
+   eingebettete Weihnachtsschrift „Dancing Script“.
 4. **Das letzte Geschenk:** Der persönliche Gutschein mit Feuerwerk, „Gutschein speichern“ und „Nochmal von vorne“.
 
 Welches der 17 Geschenke das „echte“ ist, wird nicht vorab festgelegt: Das zuletzt geöffnete Geschenk ist immer das echte.

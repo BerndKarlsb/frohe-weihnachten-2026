@@ -349,6 +349,69 @@ body,
   height: 100%;
   object-fit: contain;
 }
+.zoom-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: contain;
+  cursor: zoom-in;
+}
+.zoom-surface.zoomed {
+  cursor: grab;
+}
+.zoom-surface.zoomed:active {
+  cursor: grabbing;
+}
+.zoom-surface img {
+  transform-origin: center center;
+  will-change: transform;
+  -webkit-user-drag: none;
+}
+.video-replay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 22px 15px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 236, 196, 0.4);
+  background: rgba(8, 14, 25, 0.8);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #fff3d6;
+  font: inherit;
+  font-size: clamp(15px, 2.1dvh, 20px);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.video-replay:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+.video-replay-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(42px, 6.4dvh, 56px);
+  height: clamp(42px, 6.4dvh, 56px);
+  padding-left: 4px;
+  border-radius: 50%;
+  color: #462b08;
+  font-size: clamp(20px, 3.1dvh, 28px);
+  line-height: 1;
+  background: linear-gradient(180deg, #ffe8a7 0%, #e6a83d 100%);
+  box-shadow: 0 4px 18px rgba(255, 183, 77, 0.32);
+}
 .video-sound {
   position: absolute;
   top: calc(env(safe-area-inset-top, 0px) + 14px);
@@ -395,7 +458,7 @@ body,
   }
 }
 .card.gift-actions {
-  z-index: 30;
+  z-index: 40;
   width: min(92%, 540px);
   bottom: calc(env(safe-area-inset-bottom, 0px) + 2dvh);
   gap: clamp(8px, 1.2dvh, 12px);
