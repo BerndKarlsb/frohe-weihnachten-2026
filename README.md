@@ -153,7 +153,7 @@ entsprechenden `char…`-Presets abgebildet.
   mit Glanzlichtern sowie weihnachtlich geschmückte Tannen
 * Beim Backhaus sind Seitenwände und Eckständer leicht vom steinernen Sockelband abgesetzt, damit beim Drehen
   keine deckungsgleichen Flächen flimmern
-* Weiche Winterbeleuchtung mit warmen Lichtpools auf Schnee und Eis, dichterem Schneefall (720 statt 480 Flocken,
+* Weiche Winterbeleuchtung mit warmen Lichtpools auf Schnee und Eis, dichterem Schneefall (1400 statt 480 Flocken,
   gleiche Fallgeschwindigkeit) und Bokeh-Lichtern im Hintergrund
 * Die 13 HumanKit-Charaktere laufen animiert auf zwei Rundwegen durchs Dorf; der weiße Charakter-Labor
   bleibt zum Einzelprüfen der Presets erhalten
