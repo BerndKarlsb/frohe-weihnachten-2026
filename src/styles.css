@@ -66,6 +66,17 @@ body,
   pointer-events: none;
 }
 
+/* Warm the heart of the scene and let the periphery fall gently into shadow. */
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 72% 56% at 50% 46%, rgba(255, 201, 118, 0.16) 0%, rgba(255, 177, 91, 0.075) 32%, rgba(255, 165, 76, 0.015) 54%, transparent 68%),
+    radial-gradient(ellipse 92% 86% at 50% 47%, transparent 45%, rgba(4, 7, 16, 0.08) 63%, rgba(3, 6, 14, 0.23) 84%, rgba(2, 5, 12, 0.4) 100%);
+}
+
 .glass {
   background: var(--glass);
   border: 1px solid var(--glass-border);

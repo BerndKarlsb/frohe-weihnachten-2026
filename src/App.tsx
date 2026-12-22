@@ -613,6 +613,7 @@ export default function App() {
           <Scene />
         </Suspense>
       )}
+      <div className="vignette" aria-hidden="true" />
       <div className={`swipe glass ${swipe ? 'on' : ''}`}>↔ Dorf drehen</div>
       <ScreenshotButton />
       <FamilyPhotoButton />
