@@ -47,10 +47,20 @@ export const useGame = create<GameState>((set, get) => ({
 
   start: (parent) => {
     if (get().phase !== 'LANDING') return
+    runtime.introStartedAt = performance.now()
+    runtime.introBase = { rotation: runtime.rotation, zoom: runtime.zoom, polar: runtime.polar }
     set({ parent, phase: 'INTRO', opened: [], active: null, revealed: false, closing: false })
   },
 
-  finishIntro: () => set((s) => (s.phase === 'INTRO' ? { phase: 'SEARCHING' } : {})),
+  finishIntro: () =>
+    set((s) => {
+      if (s.phase !== 'INTRO') return {}
+      runtime.rotation = runtime.introBase.rotation
+      runtime.zoom = runtime.introBase.zoom
+      runtime.polar = runtime.introBase.polar
+      runtime.velocity = 0
+      return { phase: 'SEARCHING' }
+    }),
 
   openBox: (spot) => {
     const s = get()

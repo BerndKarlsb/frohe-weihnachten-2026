@@ -190,7 +190,7 @@ body,
   pointer-events: none;
 }
 .intro-card {
-  width: min(93%, 520px);
+  width: min(76%, 340px);
   padding: clamp(14px, 1.7dvh, 18px) clamp(10px, 1.4dvh, 16px) clamp(10px, 1.3dvh, 14px);
   text-align: center;
   color: #fff2d8;
@@ -200,10 +200,9 @@ body,
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.17);
   -webkit-backdrop-filter: blur(22px) saturate(1.15);
   backdrop-filter: blur(22px) saturate(1.15);
-  animation: introCard 3.2s ease both;
+  animation: introCard 2.7s ease both;
 }
 .intro-title {
-  margin-bottom: clamp(8px, 1.1dvh, 12px);
   font-family: inherit;
   font-weight: 700;
   font-size: clamp(17px, 2.25dvh, 23px);
@@ -211,97 +210,63 @@ body,
   color: #ffe8bd;
   text-shadow: 0 2px 10px rgba(255, 190, 80, 0.35);
 }
-.intro-gestures {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(4px, 1.2dvh, 12px);
-}
-.intro-gesture {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(2px, 0.5dvh, 5px);
-  opacity: 0;
-  animation: introGesture 3.2s ease both;
-}
-.intro-gesture:nth-child(1) {
-  animation-delay: 0.05s;
-}
-.intro-gesture:nth-child(2) {
-  animation-delay: 0.55s;
-}
-.intro-gesture:nth-child(3) {
-  animation-delay: 1.05s;
-}
-.gesture-icon {
+.intro-demo {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 100%;
-  height: clamp(38px, 5.7dvh, 50px);
+  height: clamp(62px, 9dvh, 86px);
+  margin-top: clamp(3px, 0.7dvh, 7px);
+  overflow: hidden;
 }
-.gesture-icon svg {
-  width: clamp(58px, 12.5dvh, 78px);
-  max-width: 100%;
-  height: auto;
-  overflow: visible;
-  fill: none;
-  stroke: rgba(255, 232, 192, 0.58);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.intro-demo::before {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 226, 172, 0.22);
 }
-.gesture-icon svg .accent {
-  stroke: #ffd889;
+.intro-demo-turn::before {
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 226, 172, 0.24) 20%, rgba(255, 226, 172, 0.24) 80%, transparent);
 }
-.gesture-finger {
+.intro-demo-zoom::before,
+.intro-demo-pan::before {
+  left: 50%;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, rgba(255, 226, 172, 0.24) 20%, rgba(255, 226, 172, 0.24) 80%, transparent);
+}
+.gesture-dot {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 11px;
-  height: 11px;
-  margin: -5.5px 0 0 -5.5px;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
   border-radius: 50%;
   background: radial-gradient(circle at 34% 30%, #fff8e5 0%, #ffdb8e 52%, #e8a43a 100%);
-  box-shadow: 0 0 0 4px rgba(255, 214, 135, 0.18), 0 0 12px rgba(255, 186, 84, 0.8);
+  box-shadow: 0 0 0 5px rgba(255, 214, 135, 0.16), 0 0 15px rgba(255, 186, 84, 0.9), 0 0 30px rgba(255, 171, 70, 0.5);
   pointer-events: none;
+  will-change: transform;
 }
-.turn-finger {
-  animation: turnGesture 1.2s ease-in-out infinite;
+.intro-steps {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: clamp(4px, 0.6dvh, 7px);
 }
-.tilt-finger {
-  animation: tiltGesture 1.2s ease-in-out infinite;
-}
-.zoom-lens {
-  transform-box: view-box;
-  transform-origin: 32px 21px;
-  animation: zoomLens 1.2s ease-in-out infinite;
-}
-.gesture-label {
-  font-size: clamp(12px, 1.6dvh, 15px);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
-  color: #fff2d8;
-  white-space: nowrap;
-}
-.intro-progress {
+.intro-step-pip {
+  width: 16px;
   height: 3px;
-  margin-top: clamp(8px, 1.1dvh, 12px);
-  overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.16);
+  transition: width 180ms ease, background 180ms ease;
 }
-.intro-progress::after {
-  content: '';
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
+.intro-step-pip.on {
+  width: 27px;
   background: linear-gradient(90deg, #f9d77e 0%, #e0a232 100%);
-  transform-origin: left center;
-  animation: introProgress 3.05s linear 0.08s both;
 }
 @keyframes introCard {
   0% {
@@ -318,66 +283,9 @@ body,
     transform: translateY(6px) scale(0.985);
   }
 }
-@keyframes introGesture {
-  0% {
-    opacity: 0;
-    transform: translateY(8px) scale(0.93);
-  }
-  12% {
-    opacity: 1;
-    transform: translateY(0) scale(1.04);
-  }
-  18%,
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-@keyframes introProgress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-@keyframes turnGesture {
-  0%,
-  100% {
-    transform: translateX(-17px);
-  }
-  50% {
-    transform: translateX(17px);
-  }
-}
-@keyframes tiltGesture {
-  0%,
-  100% {
-    transform: translateY(9px);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
-}
-@keyframes zoomLens {
-  0%,
-  100% {
-    transform: scale(0.86);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .intro-card,
-  .intro-gesture {
+  .intro-card {
     opacity: 1;
-    animation: none;
-  }
-  .intro-progress::after,
-  .turn-finger,
-  .tilt-finger,
-  .zoom-lens {
     animation: none;
   }
 }

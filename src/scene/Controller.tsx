@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useGame } from '../store'
 import { runtime } from '../runtime'
+import { getIntroFrame } from '../intro'
 
 // Wider vertical tilt range: high overhead views down to a low angle that looks under roofs.
 const POLAR_MIN = Math.PI / 4.6
@@ -139,6 +140,14 @@ export function Controller() {
     const s = useGame.getState()
 
     // --- camera rig ---
+    const intro = s.phase === 'INTRO'
+    if (intro) {
+      const frame = getIntroFrame(performance.now() - runtime.introStartedAt, runtime.introBase)
+      runtime.rotation = frame.rotation
+      runtime.zoom = frame.zoom
+      runtime.polar = frame.polar
+      runtime.velocity = 0
+    }
     const aspect = size.width / size.height
     const fit = Math.max(1, BASE_ASPECT / aspect)
     const landing = s.phase === 'LANDING' || s.phase === 'LOADING'
@@ -148,12 +157,18 @@ export function Controller() {
     const targetOff = landing ? 0.1 : 0.02
     const r = rig.current
     r.dist = THREE.MathUtils.damp(r.dist, targetDist, 2.5, dt)
-    r.zoom = THREE.MathUtils.damp(r.zoom, runtime.zoom, 9, dt)
+    if (intro) {
+      // Follow the intro's dot motion exactly instead of adding damping lag.
+      r.zoom = runtime.zoom
+      r.polar = runtime.polar
+    } else {
+      r.zoom = THREE.MathUtils.damp(r.zoom, runtime.zoom, 9, dt)
+      r.polar = THREE.MathUtils.damp(r.polar, targetPolar, 3, dt)
+    }
     const opening = s.phase === 'OPENING_DECOY' || s.phase === 'OPENING_FINAL'
     if (opening && !runtime.openingCameraReady && Math.abs(r.zoom - 1) < 0.012) {
       runtime.openingCameraReady = true
     }
-    r.polar = THREE.MathUtils.damp(r.polar, targetPolar, 3, dt)
     r.off = THREE.MathUtils.damp(r.off, targetOff, 2.5, dt)
     const aim = runtime.photoTarget ?? TARGET
     cam.position.set(aim.x, aim.y + r.dist * r.zoom * Math.cos(r.polar), aim.z + r.dist * r.zoom * Math.sin(r.polar))

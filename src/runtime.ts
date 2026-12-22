@@ -13,6 +13,9 @@ export const runtime = {
   dragging: false,
   polar: 0.96,
   zoom: 1,
+  /** Start time and saved pose for the staged control intro. */
+  introStartedAt: 0,
+  introBase: { rotation: 0, zoom: 1, polar: 0.96 },
   /** The searching view to restore after closing an opened gift. */
   viewBeforeOpening: null as SavedView | null,
   /** True once the camera has finished zooming out for a gift opening. */

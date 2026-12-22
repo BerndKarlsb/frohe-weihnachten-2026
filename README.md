@@ -79,9 +79,12 @@ Für die echten Medien ist das nicht nötig.
 
 ## Spielablauf
 
-1. **Startbildschirm:** „Für Mama“ oder „Für Papa“ wählen. Danach zeigt eine kurze Animation (gut 3 Sekunden)
-   die drei Gesten: Dorf drehen, zoomen und die Kamera kippen.
-2. **Suchen:** Dorf waagerecht mit dem Finger drehen, senkrecht ziehen zum Kippen der Kamera (bis unter die Dächer),
+1. **Startbildschirm:** „Für Mama“ oder „Für Papa“ wählen. Danach stellt die Einführung die drei Gesten einzeln
+   mit einem wandernden Leuchtpunkt vor und bewegt das Dorf dabei passend mit: zuerst **Drehen** (Punkt
+   waagerecht, Dorf dreht mit), dann **Zoomen** (zwei Punkte wandern senkrecht auseinander, Kamera zoomt hinein)
+   und zuletzt **Pan** (ein Punkt wandert senkrecht, die Kamera neigt sich). Die komplette Einführung dauert
+   gut 8 Sekunden und stellt danach die Ausgangsansicht wieder her.
+2. **Suchen:** Dorf waagerecht mit dem Finger drehen, senkrecht ziehen für Pan (bis unter die Dächer),
    mit zwei Fingern (bzw. Mausrad) zoomen, Geschenke antippen.
    Oben rechts speichert **„Bildschirmfoto“** die aktuelle Dorfansicht als PNG – mit genau dem Zoom, Kipp- und
    Drehwinkel sowie den Charakterpositionen des Augenblicks. Der Button selbst ist nicht Teil des Bildes.

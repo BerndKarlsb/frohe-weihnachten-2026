@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { loadConfig, type MemoryItem, type Parent } from './config'
 import { useGame } from './store'
+import { runtime } from './runtime'
+import { getIntroFrame, INTRO_STEPS, INTRO_TOTAL_MS, type IntroFrame, type IntroStepId } from './intro'
 
 const Scene = lazy(() => import('./scene/Scene'))
 
@@ -128,64 +130,75 @@ function FamilyPhotoButton() {
   )
 }
 
-const INTRO_MS = 3200
+const INTRO_LABELS: Record<IntroStepId, string> = {
+  turn: 'Drehen: Finger waagerecht über den Bildschirm bewegen.',
+  zoom: 'Zoomen: Zwei Finger auseinanderziehen und wieder zusammenführen.',
+  pan: 'Pan: Finger senkrecht über den Bildschirm bewegen.',
+}
 
 function ControlIntro() {
   const phase = useGame((s) => s.phase)
   const finishIntro = useGame((s) => s.finishIntro)
+  const [frame, setFrame] = useState<IntroFrame | null>(null)
 
   useEffect(() => {
-    if (phase !== 'INTRO') return
-    const timer = window.setTimeout(finishIntro, INTRO_MS)
-    return () => window.clearTimeout(timer)
+    if (phase !== 'INTRO') {
+      setFrame(null)
+      return
+    }
+
+    let raf = 0
+    const paint = () => {
+      const elapsed = performance.now() - runtime.introStartedAt
+      setFrame(getIntroFrame(elapsed, runtime.introBase))
+      if (elapsed < INTRO_TOTAL_MS) raf = requestAnimationFrame(paint)
+    }
+    raf = requestAnimationFrame(paint)
+    const remaining = Math.max(0, INTRO_TOTAL_MS - (performance.now() - runtime.introStartedAt))
+    const timer = window.setTimeout(finishIntro, remaining)
+    return () => {
+      window.cancelAnimationFrame(raf)
+      window.clearTimeout(timer)
+    }
   }, [phase, finishIntro])
 
-  if (phase !== 'INTRO') return null
+  if (phase !== 'INTRO' || !frame) return null
+
+  const { stepId, stepIndex } = frame
+  const step = INTRO_STEPS[stepIndex]
 
   return (
     <div
-      className="intro-layer"
+      className={`intro-layer intro-layer-${stepId}`}
       role="status"
       aria-live="polite"
-      aria-label="Steuerung: Dorf drehen, mit zwei Fingern zoomen, Kippen für eine andere Perspektive."
+      aria-label={INTRO_LABELS[stepId]}
     >
-      <div className="intro-card">
-        <div className="intro-title">Dorf erkunden</div>
-        <div className="intro-gestures" aria-hidden="true">
-          <div className="intro-gesture">
-            <div className="gesture-icon">
-              <svg viewBox="0 0 80 48">
-                <path d="M8 24 H72" />
-                <path className="accent" d="M17 15 L8 24 L17 33 M63 15 L72 24 L63 33" />
-              </svg>
-              <span className="gesture-finger turn-finger" />
-            </div>
-            <span className="gesture-label">Drehen</span>
-          </div>
-          <div className="intro-gesture">
-            <div className="gesture-icon">
-              <svg viewBox="0 0 80 48">
-                <g className="zoom-lens">
-                  <circle cx="32" cy="21" r="13" />
-                  <path className="accent" d="M25 21 H39 M32 14 V28" />
-                </g>
-                <path d="M42 31 L53 42" />
-              </svg>
-            </div>
-            <span className="gesture-label">Zoomen</span>
-          </div>
-          <div className="intro-gesture">
-            <div className="gesture-icon">
-              <svg viewBox="0 0 80 48">
-                <path d="M40 7 V41" />
-                <path className="accent" d="M31 16 L40 7 L49 16 M31 32 L40 41 L49 32" />
-              </svg>
-              <span className="gesture-finger tilt-finger" />
-            </div>
-            <span className="gesture-label">Kippen</span>
-          </div>
+      <div
+        className="intro-card"
+        key={stepId}
+        style={{ animationDuration: `${step.duration}ms` }}
+      >
+        <div className="intro-title">{frame.label}</div>
+        <div className={`intro-demo intro-demo-${stepId}`} aria-hidden="true">
+          {stepId === 'turn' && (
+            <span className="gesture-dot" style={{ transform: `translate(${frame.dotX * 34}px, 0px)` }} />
+          )}
+          {stepId === 'zoom' && (
+            <>
+              <span className="gesture-dot" style={{ transform: `translateY(${-frame.zoomGap / 2}px)` }} />
+              <span className="gesture-dot" style={{ transform: `translateY(${frame.zoomGap / 2}px)` }} />
+            </>
+          )}
+          {stepId === 'pan' && (
+            <span className="gesture-dot" style={{ transform: `translateY(${frame.dotY * 24}px)` }} />
+          )}
         </div>
-        <div className="intro-progress" aria-hidden="true" />
+        <div className="intro-steps" aria-hidden="true">
+          {INTRO_STEPS.map((s, i) => (
+            <span key={s.id} className={`intro-step-pip ${i === stepIndex ? 'on' : ''}`} />
+          ))}
+        </div>
       </div>
     </div>
   )
