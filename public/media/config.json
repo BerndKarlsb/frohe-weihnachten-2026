@@ -27,6 +27,7 @@
     { "type": "image", "src": "./media/memories/13_IMG-20261025-WA0001.jpg" },
     { "type": "image", "src": "./media/memories/14_IMG-20260613-WA0016.jpg" },
     { "type": "image", "src": "./media/memories/15_IMG-20260604-WA0016.jpg" },
-    { "type": "video", "src": "./media/memories/16_20251224_161543.mp4" }
+    { "type": "video", "src": "./media/memories/16_20251224_161543.mp4" },
+    { "type": "image", "src": "./media/memories/17_IMG-20260510-WA0006.jpg" }
   ]
 }

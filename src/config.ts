@@ -17,8 +17,8 @@ export interface GameConfig {
   memories: MemoryItem[]
 }
 
-/** Number of predefined hiding spots (max 16 memories + 1 final gift). */
-export const MAX_BOXES = 17
+/** Number of predefined hiding spots (max 17 memories + 1 final gift). */
+export const MAX_BOXES = 18
 
 export const FALLBACK_CONFIG: GameConfig = {
   finalGifts: {

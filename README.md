@@ -1,8 +1,8 @@
 # 🎄 Weihnachtsdorf Geschenkesuche
 
 Interaktives 3D-Weihnachtsspiel (Three.js / React Three Fiber) für Mama und Papa.
-Ein verschneites Miniaturdorf dreht sich wie ein Plattenteller – in 17 identischen roten Geschenken
-sind 16 Erinnerungen (Fotos/Videos) und **ein** echtes Geschenk (Gutschein) versteckt.
+Ein verschneites Miniaturdorf dreht sich wie ein Plattenteller – in 18 identischen roten Geschenken
+sind 17 Erinnerungen (Fotos/Videos) und **ein** echtes Geschenk (Gutschein) versteckt.
 
 Die komplette App ist statisch und läuft auf GitHub Pages. Alle Texte sind auf Deutsch.
 
@@ -67,7 +67,7 @@ public/media/
    * `caption` ist optional (leer lassen oder weglassen = kein Text).
    * Die Reihenfolge in `memories` ist die Reihenfolge, in der die falschen Geschenke geöffnet werden.
 4. **Anzahl der Geschenke:** Es werden automatisch `memories.length + 1` Geschenke im Dorf versteckt.
-   Aktuell sind 16 Erinnerungen und damit **17 Geschenke** eingetragen (Maximum: 16 Erinnerungen + 1 Gutschein).
+   Aktuell sind 17 Erinnerungen und damit **18 Geschenke** eingetragen (Maximum: 17 Erinnerungen + 1 Gutschein).
 5. `git add . && git commit -m "Echte Geschenke" && git push` – nach ca. 1 Minute ist der Link aktualisiert.
 
 > Tipp: Öffne die Seite am Handy im Hochformat und spiele einmal komplett mit „Für Mama“ **und** „Für Papa“ durch.
@@ -100,7 +100,7 @@ Für die echten Medien ist das nicht nötig.
    Nach dem Antippen eines Geschenks zoomt die Kamera zuerst auf die Gesamtansicht zurück, bevor die Box
    zum Öffnen nach vorn fliegt. Nach „Weiter suchen“ kehrt sie wieder zum gespeicherten Zoom, Kippwinkel
    und Drehwinkel zurück, aus dem das Geschenk geöffnet wurde.
-3. **Falsche Geschenke (1–16):** Foto/Video bildschirmfüllend im passenden Seitenverhältnis. Wo das Medium den
+3. **Falsche Geschenke (1–17):** Foto/Video bildschirmfüllend im passenden Seitenverhältnis. Wo das Medium den
    Bildschirm nicht ausfüllt, bleibt das Dorf sichtbar; die Glas-Bedienleiste in der Optik der Startseite liegt
    darüber („Ups, falsches Geschenk aufgemacht. Aber dafür eine schöne Erinnerung von diesem Jahr gefunden.“ →
    „Weiter suchen“). Fotos lassen sich per Zwei-Finger-Geste oder Mausrad vergrößern und verschieben;
@@ -109,7 +109,7 @@ Für die echten Medien ist das nicht nötig.
    eingebettete Weihnachtsschrift „Dancing Script“.
 4. **Das letzte Geschenk:** Der persönliche Gutschein mit Feuerwerk, „Gutschein speichern“ und „Nochmal von vorne“.
 
-Welches der 17 Geschenke das „echte“ ist, wird nicht vorab festgelegt: Das zuletzt geöffnete Geschenk ist immer das echte.
+Welches der 18 Geschenke das „echte“ ist, wird nicht vorab festgelegt: Das zuletzt geöffnete Geschenk ist immer das echte.
 
 ## Charaktere im Dorf
 
