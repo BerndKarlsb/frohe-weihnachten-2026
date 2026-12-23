@@ -88,12 +88,10 @@ Für die echten Medien ist das nicht nötig.
    mit zwei Fingern (bzw. Mausrad) zoomen, Geschenke antippen.
    Oben rechts speichert **„Bildschirmfoto“** die aktuelle Dorfansicht als PNG – mit genau dem Zoom, Kipp- und
    Drehwinkel sowie den Charakterpositionen des Augenblicks. Der Button selbst ist nicht Teil des Bildes.
-   Oben links lädt **„Familienfoto“** ein fest hinterlegtes Gruppenfoto (`public/media/familienfoto.png`)
-   herunter: alle 13 Charaktere auf der vorderen Brückenhälfte. Die vier Männer stehen als Paare direkt hinter
-   ihren Partnerinnen; die drei Frauen tragen jetzt klar unterscheidbare Mäntel in Senfgelb, Altrosa und Petrol.
-   Davor reihen sich die fünf Kinder auf, im Vordergrund schaut der Rentierhund mit leuchtender Nase zur Seite,
-   und die Spielzeugeisenbahn fährt unten durchs Bild. Aufgenommen mit der maximalen Nähe (`zoom = 0.3`),
-   der niedrigsten Kameraneigung und einer Dorfdrehung von `1.85`.
+   Oben links lädt **„Familienfoto“** das fest hinterlegte Weihnachtsgrußbild
+   (`public/media/familienfoto.png`, 1530×2720) herunter: die Charaktere auf der Brücke vor dem geschmückten
+   Baum, davor der Rentierhund, unten der vergrößerte Weihnachtszug und darüber der leuchtende Gruß
+   „MERRY CHRISTMAS“ mit den Namen der Familie.
    Das Dorf lässt sich nicht verschieben – der Drehpunkt bleibt in der Mitte. Der maximale Zoom kommt jetzt
    näher heran als zuvor. Sind nach 8 Sekunden keine unentdeckten Geschenke sichtbar, erscheint der Hinweis
    „↔ Dorf drehen“.
