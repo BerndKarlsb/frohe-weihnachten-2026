@@ -9,28 +9,94 @@ const Scene = lazy(() => import('./scene/Scene'))
 const isIOS = () =>
   /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 
+async function saveBlob(blob: Blob, filename: string) {
+  const file = new File([blob], filename, { type: blob.type || 'image/png' })
+  if (isIOS() && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: filename })
+      return
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') return
+    }
+  }
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 10000)
+}
+
 async function saveImage(url: string, filename: string) {
   try {
-    const blob = await (await fetch(url)).blob()
-    const file = new File([blob], filename, { type: blob.type || 'image/png' })
-    if (isIOS() && navigator.canShare?.({ files: [file] })) {
-      try {
-        await navigator.share({ files: [file], title: filename })
-        return
-      } catch (e) {
-        if ((e as Error).name === 'AbortError') return
-      }
-    }
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = filename
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
-    setTimeout(() => URL.revokeObjectURL(a.href), 10000)
+    const res = await fetch(url)
+    if (!res.ok) throw new Error(String(res.status))
+    await saveBlob(await res.blob(), filename)
   } catch {
     window.open(url, '_blank')
   }
+}
+
+let familyPhotoPromise: Promise<Blob> | null = null
+
+function loadFamilyPhotoBlob() {
+  if (!familyPhotoPromise) {
+    familyPhotoPromise = fetch('./media/familienfoto.png')
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status))
+        return res.blob()
+      })
+      .catch((error) => {
+        familyPhotoPromise = null
+        throw error
+      })
+  }
+  return familyPhotoPromise
+}
+
+type SaveStatus = 'idle' | 'working' | 'saved'
+
+function useSaveFeedback() {
+  const [status, setStatus] = useState<SaveStatus>('idle')
+  const busy = useRef(false)
+  const timer = useRef<number | null>(null)
+
+  useEffect(
+    () => () => {
+      if (timer.current !== null) window.clearTimeout(timer.current)
+    },
+    [],
+  )
+
+  const run = async (task: () => Promise<void>) => {
+    if (busy.current) return
+    busy.current = true
+    if (timer.current !== null) {
+      window.clearTimeout(timer.current)
+      timer.current = null
+    }
+    setStatus('working')
+    const startedAt = performance.now()
+    try {
+      await task()
+      // Keep the feedback visible even when the cached download finishes immediately.
+      const remaining = 420 - (performance.now() - startedAt)
+      if (remaining > 0) await new Promise((resolve) => window.setTimeout(resolve, remaining))
+      setStatus('saved')
+      timer.current = window.setTimeout(() => {
+        timer.current = null
+        setStatus('idle')
+      }, 2200)
+    } catch {
+      setStatus('idle')
+    } finally {
+      busy.current = false
+    }
+  }
+
+  return { status, run }
 }
 
 function Landing() {
@@ -68,64 +134,99 @@ function Landing() {
 
 function ScreenshotButton() {
   const phase = useGame((s) => s.phase)
-  const [saved, setSaved] = useState(false)
-
-  useEffect(() => {
-    if (!saved) return
-    const timer = window.setTimeout(() => setSaved(false), 1800)
-    return () => window.clearTimeout(timer)
-  }, [saved])
+  const { status, run } = useSaveFeedback()
+  const working = status === 'working'
+  const saved = status === 'saved'
 
   const takeScreenshot = () => {
-    const canvas = document.querySelector<HTMLCanvasElement>('.phone canvas')
-    if (!canvas) return
-    canvas.toBlob((blob) => {
-      if (!blob) return
+    void run(async () => {
+      const canvas = document.querySelector<HTMLCanvasElement>('.phone canvas')
+      if (!canvas) throw new Error('Kein Canvas gefunden')
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
+      if (!blob) throw new Error('Bild konnte nicht erstellt werden')
       const now = new Date()
       const pad = (n: number) => String(n).padStart(2, '0')
       const filename = `Weihnachtsdorf_${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}.png`
-      const url = URL.createObjectURL(blob)
-      void saveImage(url, filename).finally(() => window.setTimeout(() => URL.revokeObjectURL(url), 10000))
-      setSaved(true)
-    }, 'image/png')
+      await saveBlob(blob, filename)
+    })
   }
 
   return (
     <button
       type="button"
-      className={`snapshot glass ${phase === 'SEARCHING' ? '' : 'hidden'}`}
+      className={`snapshot glass ${working ? 'busy' : ''} ${saved ? 'saved' : ''} ${phase === 'SEARCHING' ? '' : 'hidden'}`}
       onClick={takeScreenshot}
-      aria-label="Bildschirmfoto der aktuellen Dorfansicht speichern"
+      aria-label={
+        working
+          ? 'Bildschirmfoto wird erstellt'
+          : saved
+            ? 'Bildschirmfoto gespeichert'
+            : 'Bildschirmfoto der aktuellen Dorfansicht speichern'
+      }
+      aria-busy={working}
       aria-live="polite"
+      data-status={status}
     >
-      {saved ? '✓ Gespeichert' : 'Bildschirmfoto'}
+      {working ? (
+        <>
+          <span className="snapshot-spinner" aria-hidden="true" />
+          Wird gespeichert…
+        </>
+      ) : saved ? (
+        '✓ Gespeichert'
+      ) : (
+        'Bildschirmfoto'
+      )}
     </button>
   )
 }
 
 function FamilyPhotoButton() {
   const phase = useGame((s) => s.phase)
-  const [saved, setSaved] = useState(false)
+  const { status, run } = useSaveFeedback()
+  const working = status === 'working'
+  const saved = status === 'saved'
 
   useEffect(() => {
-    if (!saved) return
-    const timer = window.setTimeout(() => setSaved(false), 1800)
-    return () => window.clearTimeout(timer)
-  }, [saved])
+    if (phase === 'SEARCHING') void loadFamilyPhotoBlob().catch(() => undefined)
+  }, [phase])
 
   const downloadFamilyPhoto = () => {
-    void saveImage('./media/familienfoto.png', 'Weihnachtsdorf_Familienfoto.png').then(() => setSaved(true))
+    void run(async () => {
+      try {
+        await saveBlob(await loadFamilyPhotoBlob(), 'Weihnachtsdorf_Familienfoto.png')
+      } catch {
+        window.open('./media/familienfoto.png', '_blank')
+      }
+    })
   }
 
   return (
     <button
       type="button"
-      className={`snapshot family glass ${phase === 'SEARCHING' ? '' : 'hidden'}`}
+      className={`snapshot family glass ${working ? 'busy' : ''} ${saved ? 'saved' : ''} ${phase === 'SEARCHING' ? '' : 'hidden'}`}
       onClick={downloadFamilyPhoto}
-      aria-label="Vorgefertigtes Familienfoto herunterladen"
+      aria-label={
+        working
+          ? 'Familienfoto wird geladen'
+          : saved
+            ? 'Familienfoto gespeichert'
+            : 'Vorgefertigtes Familienfoto herunterladen'
+      }
+      aria-busy={working}
       aria-live="polite"
+      data-status={status}
     >
-      {saved ? '✓ Gespeichert' : 'Familienfoto'}
+      {working ? (
+        <>
+          <span className="snapshot-spinner" aria-hidden="true" />
+          Wird gespeichert…
+        </>
+      ) : saved ? (
+        '✓ Gespeichert'
+      ) : (
+        'Familienfoto'
+      )}
     </button>
   )
 }

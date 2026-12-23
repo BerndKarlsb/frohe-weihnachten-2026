@@ -88,6 +88,8 @@ Für die echten Medien ist das nicht nötig.
    mit zwei Fingern (bzw. Mausrad) zoomen, Geschenke antippen.
    Oben rechts speichert **„Bildschirmfoto“** die aktuelle Dorfansicht als PNG – mit genau dem Zoom, Kipp- und
    Drehwinkel sowie den Charakterpositionen des Augenblicks. Der Button selbst ist nicht Teil des Bildes.
+   Beide Download-Buttons reagieren sofort mit einem Glanz, Spinner und „Wird gespeichert…“, bis der Download
+   bereitsteht; danach zeigen sie kurz „✓ Gespeichert“. Das Familienfoto wird beim Start der Suche vorgeladen.
    Oben links lädt **„Familienfoto“** das fest hinterlegte Weihnachtsgrußbild
    (`public/media/familienfoto.png`, 1530×2720) herunter: die Charaktere auf der Brücke vor dem geschmückten
    Baum, davor der Rentierhund, unten der vergrößerte Weihnachtszug und darüber der leuchtende Gruß
